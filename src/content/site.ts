@@ -39,7 +39,7 @@ export const site = {
     {
       title: "Designing Through Ambiguity",
       url: "https://johnmarianony.substack.com/p/designing-through-ambiguity-leading",
-      blurb: "Leading Total Experience at a Federal Agency: fog, election clocks, quiet impact.",
+      blurb: "A two-stream audit and platform evaluation for a federal agency, ending in a recommendation and a buyer's guide.",
     },
     {
       title: "My Line in the Sand",
