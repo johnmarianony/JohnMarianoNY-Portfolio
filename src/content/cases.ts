@@ -487,89 +487,99 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: "dow-platform-modernization",
-    title: "Mission Platform Suite: Federal Defense Organization",
-    client: "Federal Defense Organization",
+    title: "Mission Platform Suite: Defense client",
+    client: "Defense client",
     sector: "Federal",
-    role: "UX research & design",
-    dates: "Prior engagement",
+    role: "Lead UX designer",
+    dates: "",
     featured: true,
     order: 3,
-    proof: "+65% satisfaction · 500+ engineering hours saved",
+    proof: "+65% satisfaction, 500+ engineering hours saved",
     clearance: "sterilized",
     platforms: ["Mission platform"],
     tags: ["Platform", "Research"],
     dowAccent: true,
-    thumb: "/images/cases/artifacts/mission-platform-suite-artifact.webp",
+    thumb: "/images/cases/dow-platform-modernization.jpg",
     thumbAlt:
-      "Whiteboard of one field task across five apps, with colored notes and red handoff lines",
+      "Three core mission capabilities, File storage, Team chat, and Mission map, with files tied to the map.",
     teaser:
-      "Field research and dual-path UX that raised satisfaction and recovered 500+ engineering hours.",
+      "I introduced UX and Nielsen Norman Group best practices to a defense mission platform suite, made chat, file storage, and maps central in phase 1, and set a dual-path roadmap for bringing the rest into a unified, map-first platform, with a 65% lift in user satisfaction and 500+ engineering hours saved.",
     summary:
-      "Modernized a fragmented mission platform through field research, journey mapping, and dual-path UX strategy, raising satisfaction and recovering engineering time.",
+      "For a defense client, I was asked to introduce UX and Nielsen Norman Group best practices to a mission platform suite. The suite was made up of separate applications, each managed by its own development cohort. I spoke with several power users and was embedded with the development teams to understand pain points, identify opportunities, and support current efforts while gathering requirements and getting a bird's-eye view of the platform. I also ran a heuristic analysis across the applications. In phase 1, I made chat, file storage, and map functionality central to all applications, with geolocation on files and documents aligned to the map. Phase 2 develops each additional application on a dual path, dense expert tools beside guided flows on one foundation, then merges each one into a unified platform experience, with product management setting the order. A unified, map-first platform is the eventual goal, not a finished state. User satisfaction rose 65%, and the work saved 500+ engineering hours.",
     metrics: [
       { value: "+65%", label: "User satisfaction lift" },
       { value: "500+", label: "Engineering hours saved" },
-      { value: "Dual-path", label: "Experts and modern flows" },
+      { value: "Phase 1", label: "Chat, files, and maps made central" },
     ],
     artifacts: [
       {
         src: "/images/cases/artifacts/mission-platform-suite-artifact.webp",
-        alt: "Whiteboard of one field task across five apps, with colored notes and red handoff lines",
-        caption: "One field task across five apps, and where experts lose their place",
-        width: 1920,
-        height: 1080,
+        alt: "Printed diagram of three core mission capabilities, File storage, Team chat, and Mission map, with files and documents tied to the map.",
+        caption: "Phase 1: chat, file storage, and maps made central, with file locations on the map.",
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: "/images/cases/artifacts/dow-platform-modernization-heuristics.webp",
+        alt: "Briefing board of heuristic findings for a mission platform suite, with where each finding appeared, an NN/g severity rating, and a short recommendation, and no invented percentages.",
+        caption:
+          "Heuristic findings across the suite, grounded in Nielsen Norman Group heuristics, with where each finding appeared and an NN/g severity rating.",
+        width: 1600,
+        height: 977,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/dow-platform-modernization-research.webp",
+        alt: "Briefing board showing conversations with power users and work embedded with development teams, with no real names or units.",
+        caption:
+          "Conversations with power users, and time embedded with the development teams, to understand pain points and see the whole platform.",
+        width: 1600,
+        height: 866,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/dow-platform-modernization-roadmap.webp",
+        alt: "Roadmap showing phase 1, with File storage, Team chat, and Mission map made central, and phase 2, a dual path for each additional app, then a merge into a unified, map-first platform that remains the goal.",
+        caption:
+          "A phase 1 and phase 2 roadmap: core apps made central, then dual path and merge, with a map-first platform as the goal.",
+        width: 1600,
+        height: 977,
+        slot: "approach",
       },
       {
         src: "/images/cases/artifacts/mps-outcomes-artifact.webp",
-        alt: "Printed outcomes sheet on a field clipboard with +65% satisfaction and 500+ engineering hours circled in marker, plus a before and after note",
-        caption: "Field outcomes, and the research that earned the right to change the workflow",
-        width: 1920,
-        height: 1080,
-      },
-      {
-        src: "/images/cases/artifacts/mps-dual-path-roadmap.webp",
-        alt: "Gantt on a glass wall with an expert path lane and a guided path lane across research, plan, and suite phases, both on one shared foundation",
-        caption: "Dual path on one foundation, expert tools beside guided flows",
-        width: 1920,
-        height: 1080,
-      },
-      {
-        src: "/images/cases/dow-platform-modernization-4.jpg",
-        alt: "Field journey of one task crossing five apps, marking handoffs and re-entry points",
-        caption:
-          "Field journey, one task, five apps, and where experts lose their place",
-        slot: "challenge",
-      },
-      {
-        src: "/images/cases/dow-platform-modernization-5.jpg",
-        alt: "Heat matrix of five apps against shared services, with overlap turning into conflict",
-        caption:
-          "Heated overlap matrix, five apps rebuilding the same services, and where they collide",
-        slot: "approach",
+        alt: "Printed outcomes sheet on a clipboard with a 65% lift in user satisfaction and 500+ engineering hours saved, and a note that the unified, map-first platform remains the goal.",
+        caption: "+65% user satisfaction and 500+ engineering hours saved.",
+        width: 2400,
+        height: 1350,
+        slot: "outcome",
       },
     ],
     pullQuote:
-      "Modernization sticks when research earns the right to change workflows.",
+      "I made chat, file storage, and maps central to the suite, and I left a dual-path roadmap for bringing the rest into a unified, map-first platform.",
     outcomes: [
       "+65% user satisfaction",
       "500+ engineering hours saved",
-      "Dual-path UX that respected power users and modern workflows",
+      "Phase 1 made chat, file storage, and maps central to the applications, with geolocation tying files and documents to the map",
+      "I left a phase 2 roadmap for dual-path work on each additional app, then a merge into a unified, map-first platform, which remains the eventual goal",
     ],
     context:
-      "Disconnected tools, operational pressure, and modernization mandates that couldn’t wait for a greenfield fantasy.",
+      "A defense client needed UX and Nielsen Norman Group best practices introduced to a mission platform suite. The suite was a set of separate applications rather than one product, and each application was managed by its own development cohort. I spoke with several power users and was embedded with the development teams to understand how people used the suite, including storing files, talking with their team and leadership, and coordinating on a map.",
     problem:
-      "Several mission apps overlapped on the same services, but they did not share one product organization. People doing the work lived in the gaps between those apps. A single streamlined path that slowed long-time operators or subject matter experts would get rejected as soon as it hit the field.",
+      "The applications did not yet share one design language or one UX practice. Work was split across the suite, so people had to move between tools to store files, communicate, and coordinate on a map. I needed to understand pain points and opportunities, support the work already underway, and see the whole platform clearly enough to choose what should be made central first.",
     opportunity:
-      "Map the collisions, then earn the right to change workflows with a dual path: dense expert tools beside guided novice flows, converging into a map-first Mission Coordination Suite.",
+      "Introduce a shared UX practice, then make the core of the suite work together. Conversations with power users, time embedded with the development teams, and a heuristic analysis grounded in Nielsen Norman Group principles would show where the suite helped and where it got in the way. In phase 1, chat, file storage, and maps could be made central, with file and document locations tied to the map. Phase 2 could then develop each additional application on a dual path, dense expert tools beside guided flows on one foundation, and merge each one into a unified, map-first platform experience.",
     constraint:
-      "A suite of mission apps without a shared development line. Overlap had to be designed around. No product or vendor names on the public story.",
+      "Stay inside a public story that names no products, vendors, or agencies. The applications were managed by separate development cohorts, so the rest of the suite had to keep working while chat, files, and maps were made central. Product management would set the order of later integration. Familiar product comparisons can stand in for the real application names. The unified, map-first platform is the goal, not a claim that the merge is finished.",
     approach: [
-      "Field research and journey mapping in context",
-      "Reframed tools into a unified ecosystem narrative",
-      "Dual-path UX to land change without stranding experts",
+      "Introduced UX and Nielsen Norman Group best practices to the suite, drawing on my NN/g UX certification",
+      "Spoke with several power users and was embedded with the development teams to understand pain points, identify opportunities, support current efforts, gather requirements, and get a bird's-eye view of the platform",
+      "Ran a heuristic analysis across the applications",
+      "In phase 1, made chat, file storage, and map functionality central to all applications, with geolocation on files and documents aligned to the map",
+      "Set a phase 2 roadmap in which each additional application is developed on a dual path, dense expert tools beside guided flows on one foundation, then merged into a unified platform experience, with product management setting the order of integration. A unified, map-first platform is the eventual goal",
     ],
     reflection:
-      "Modernization sticks when research earns the right to change workflows, not when a redesign is declared.",
+      "The work started with people and teams, not a redesign of every app at once. Speaking with power users, sitting with the development teams, and running a heuristic analysis showed how chat, files, and maps could be made central in phase 1. Phase 2 is a dual-path roadmap for the rest of the suite, then a merge into a unified, map-first platform. That platform is the goal, not something I can claim is finished. Introducing UX practice, and leaving a path others can keep using, mattered as much as the screens.",
   },
   {
     slug: "star-ccm-design-practice",

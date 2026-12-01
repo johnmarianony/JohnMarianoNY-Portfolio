@@ -20,11 +20,11 @@ export const site = {
   proofs: [
     {
       value: "$820M · 5-year",
-      label: "Federal Defense Organization platform migration MVP that helped win the contract",
+      label: "Federal client platform migration MVP that helped win the contract",
     },
     {
       value: "+65% satisfaction",
-      label: "500+ engineering hours saved on Federal Defense Organization platform modernization",
+      label: "500+ engineering hours saved on the mission platform suite",
     },
     {
       value: "8 weeks → 2 years",
