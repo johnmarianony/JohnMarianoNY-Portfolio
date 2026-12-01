@@ -229,82 +229,128 @@ export const cases: CaseStudy[] = [
       "The work was not a single design pass. It was staying close to the platform, adapting when the customer wanted the vendor's design system, and still hitting the demo. The dashboards and SLAs, which gave leadership visibility into support performance from day one, were how we went past the original scope. I carried that work forward onto the main contract. At this scale, delivery is design work: keep the first commitment, make room for the better system, and leave the client with more than they asked for.",
   },
   {
-    slug: "intel-portal-audit",
-    title: "Heuristic Audit: Federal Mission Portal",
-    client: "U.S. Government (cleared engagement)",
+    slug: "federal-portal-audit",
+    title: "Secure Portal Audit: Federal Agency",
+    client: "Federal Agency",
     sector: "Federal",
-    role: "UX lead · heuristic audit",
-    dates: "Two-month engagement",
+    role: "UX lead",
+    dates: "",
     featured: true,
     order: 2,
-    proof: "8-week audit → 2-year modernization roadmap",
+    proof:
+      "In eight weeks, we delivered findings, a redesign, and a two-year modernization roadmap.",
     clearance: "sterilized",
     platforms: ["Self-service portal"],
     tags: ["Research", "Service design"],
-    thumb: "/images/cases/artifacts/heuristic-audit-artifact.webp",
+    thumb: "/images/cases/federal-portal-audit.jpg",
     thumbAlt:
-      "Hand-marked heuristic audit printout on a wood desk, with red-pen exit points and black redaction bars",
+      "Printed executive brief on a stone desk, a briefing-style opportunities-for-improvement cover from a secure portal audit, with no vendor names or official markings.",
     teaser:
-      "Eight-week heuristic audit of a classified self-service portal, quick wins for adoption plus a two-year modernization roadmap.",
+      "I was the UX lead for an eight-week audit of a secure self-service portal that another team had already built on an enterprise service management platform, designed alongside an established call center model. I worked in tandem with my director on most of the work. We were brought in to audit the work and suggest improvements. My clearance gave me access to observe the call center, which was effective and, because of how it was set up, far more convenient than self-service, which made the portal hard to compete with. The customer and our larger team told us that call center costs were prohibitive. The portal buried several regularly used forms and touchpoints, which we elevated to the homepage. We recommended rebranding the portal, because its name had become associated with fulfillment delays. In those eight weeks we delivered an executive brief, a redesign of the homepage and four high-value interior pages, a recommended admin dashboard, a style guide, a detailed findings deck, and a two-year modernization roadmap. I also built an HTML prototype to walk through the navigation.",
     summary:
-      "Eight-week heuristic audit of a classified self-service portal, quick wins for adoption plus a two-year modernization roadmap.",
+      "I was the UX lead for an eight-week audit of a secure self-service portal that another team had already built on an enterprise service management platform, designed alongside an established call center model. I worked in tandem with my director on most of the work. We were brought in to audit the work and suggest improvements. My clearance gave me access to observe the call center, which was effective and, because of how it was set up, far more convenient than self-service, which made the portal hard to compete with. The customer and our larger team told us that call center costs were prohibitive. The portal buried several regularly used forms and touchpoints, which we elevated to the homepage. We recommended rebranding the portal, because its name had become associated with fulfillment delays. In those eight weeks we delivered an executive brief, a redesign of the homepage and four high-value interior pages, a recommended admin dashboard, a style guide, a detailed findings deck, and a two-year modernization roadmap. I also built an HTML prototype to walk through the navigation.",
     metrics: [
-      { value: "8 weeks", label: "Heuristic audit engagement" },
-      { value: "2 years", label: "Modernization roadmap horizon" },
-      { value: "Adoption", label: "Quick wins sequenced first" },
+      { value: "Eight weeks", label: "Audit, redesign, and recommendations" },
+      { value: "Two-year roadmap", label: "A modernization roadmap we delivered" },
+      {
+        value: "Rebrand",
+        label: "Recommended, because the name had become associated with fulfillment delays",
+      },
     ],
     artifacts: [
       {
-        src: "/images/cases/artifacts/heuristic-audit-artifact.webp",
-        alt: "Hand-marked heuristic audit printout on a wood desk, with red-pen exit points and black redaction bars",
-        caption: "Severity-tagged walkthrough, the critical steps fail and people finish by phone",
-        width: 1920,
-        height: 1080,
-      },
-      {
-        src: "/images/cases/artifacts/audit-roadmap-artifact.webp",
-        alt: "Index cards on a cork wall in Now, Next, and Later rows, from plain-language errors and confirmation IDs to the desk becoming the assisted channel",
-        caption: "Quick wins now, structural bets across a two-year arc",
-        width: 1920,
-        height: 1080,
-      },
-      {
-        src: "/images/cases/intel-portal-audit-3.jpg",
-        alt: "Six-step task walkthrough with severity tags, showing critical steps that end in a phone call",
+        src: "/images/cases/artifacts/federal-portal-audit-artifact.webp",
+        alt: "Photoreal printed executive brief on a stone desk, a briefing-style cover with a BLUF line, numbered recommendations, a list of eight-week deliverables, and packed findings, with no vendor names, seals, or invented figures.",
         caption:
-          "Severity-tagged walkthrough, the critical steps fail, and people finish by phone",
-        slot: "challenge",
+          "Executive brief, set as a briefing-style cover: opportunities for improvement from an eight-week audit, including a recommended rebrand, a fulfillment dashboard, and a two-year modernization roadmap.",
+        width: 2400,
+        height: 1350,
       },
       {
-        src: "/images/cases/intel-portal-audit-4.jpg",
-        alt: "Decision board splitting quick wins from structural bets against call-center volume",
+        src: "/images/cases/artifacts/federal-portal-audit-home.webp",
+        alt: "Briefing slide of a customized homepage in a browser frame, with elevated fulfillment, catalog, status, and help tiles, illustrative knowledge article titles, plus interior screens for a fulfillment form with field states and a catalog of illustrative items, with numbered annotation notes, and no vendor names.",
         caption:
-          "VIP call-center workaround, two tracks, one goal: move volume off the phones",
+          "Homepage redesign, shown as device-framed screens with numbered callouts: regularly used forms elevated, illustrative knowledge article titles, and the fulfillment form and catalog as two of four high-value interior pages, with field states and item cards.",
+        width: 1600,
+        height: 1166,
         slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/federal-portal-audit-dashboard.webp",
+        alt: "Briefing slide of a recommended fulfillment dashboard with green, amber, and red status tiles, filters, a legend, an illustrative work queue of sample rows with owner roles and time remaining, and an illustrative breach sparkline labeled as not real volume, with no live ticket identifiers.",
+        caption:
+          "A recommended ops dashboard for tracking fulfillment: on time, nearing threshold, and breached, with filters, a legend, queue rows that include request type, owner role, SLA state, and time remaining, and an illustrative breach trend. Sample rows only, not a count of real requests.",
+        width: 1600,
+        height: 1166,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/federal-portal-audit-guide.webp",
+        alt: "Briefing slide showing a recreated color token table, gradient tokens, a Section 508 contrast grid with computed ratios and pass or fail chips, type specimens, and component samples including buttons, alerts, and form field states, labeled illustrative, with no vendor logos.",
+        caption:
+          "Style guide as a visual token table, including gradient tokens for header, BLUF, and phase bars, plus a Section 508 contrast grid, typography specimens, and component samples for buttons, alerts, and form fields, recreated for this case, not the original system.",
+        width: 1600,
+        height: 1166,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/federal-portal-audit-channels.webp",
+        alt: "Briefing slide comparing a three-step call center path with a six-step portal path, each station labeled with what we saw and a friction or advantage chip, plus findings and recommendation strips, stating the portal was designed alongside an established call center model, with no blame and no cost figures.",
+        caption:
+          "Call center and portal as two visual paths. Each step has a label, a short description, and a friction or advantage chip. A findings strip covers directives favoring the phone, response time as the deciding factor, buried forms, and costs flagged prohibitive by the customer, with no figures, plus a recommendation strip.",
+        width: 1600,
+        height: 1166,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/federal-portal-audit-prototype.webp",
+        alt: "Briefing slide of a four-frame click-path walkthrough of an HTML prototype, with a drawn click path between recognizable mini-screens for a homepage, fulfillment form, catalog, and request status, labeled as a prototype I built, not a live system.",
+        caption:
+          "An HTML prototype I built, shown as a numbered click-path storyboard. Each frame is a recognizable mini-screen with a caption, from the elevated homepage into the fulfillment form and the catalog, then request status.",
+        width: 1600,
+        height: 1166,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/federal-portal-audit-roadmap.webp",
+        alt: "Briefing slide of a Gantt-style two-year roadmap with three phase headers and swimlanes whose bars list named deliverables, plus dependency labels, milestone diamonds, and a decision-points row, qualitative only, with no volume figures or live system names.",
+        caption:
+          "A two-year modernization roadmap as a phased swimlane: Phase 1, Months 0 to 6, quick wins including elevate forms, rebrand, and homepage; Phase 2, Months 6 to 12, interior pages, admin dashboard, and style guide rollout; Phase 3, Months 12 to 24, structural modernization, with named deliverables, milestone diamonds, dependencies, and a decision-points row. No calendar dates.",
+        width: 1600,
+        height: 1166,
+        slot: "outcome",
       },
     ],
     pullQuote:
-      "Great UX isn’t about perfect freedom, it’s about strategic influence.",
+      "The portal had to compete with a channel built to be convenient, so I observed the call center, where the work was actually happening.",
     outcomes: [
-      "Quick-win recommendations to improve adoption across the agency",
-      "Two-year modernization roadmap grounded in observed UX debt",
-      "Clear separation of near-term fixes vs structural platform work",
+      "An executive brief on opportunities for improvement, and a detailed findings deck.",
+      "A redesign of the homepage and four high-value interior pages, including the fulfillment form and the catalog, with regularly used forms and touchpoints elevated to the homepage.",
+      "A recommended admin dashboard for tracking fulfillment status: on time, nearing threshold, and breached.",
+      "A style guide with a Section 508 color grid, tokens, and typography, and a recommendation to rebrand the portal, because its name had become associated with fulfillment delays.",
+      "A two-year modernization roadmap.",
+      "An HTML prototype I built to walk through the navigation.",
     ],
     context:
-      "A deployed self-service portal needed an honest read on usability and adoption, without theater, and within clearance constraints.",
+      "A secure self-service portal had already been built on an enterprise service management platform, designed alongside an established call center model. We were brought in to audit that work and suggest improvements, in an eight-week engagement. I worked in tandem with my director on most of it.",
     problem:
-      "Everyone finished critical and noncritical work by phone. The call center was so easy and so efficient that the portal looked like the bottleneck and picked up unflattering nicknames, even though that phone path carried a steep cost.",
+      "The call center was effective. It had several directives that made it far more convenient than self-service, including how quickly it could respond to issues and incidents, which made the portal hard to compete with. The customer and our larger team told us that call center costs were prohibitive. The portal also buried several regularly used forms and touchpoints. The portal's name had become associated with fulfillment delays.",
     opportunity:
-      "Show that the bottleneck was partly a competing channel. Then surface the highest leverage portal content (common forms, knowledge articles, catalog items) so leadership could move volume off an expensive call center without pretending the portal was fine.",
+      "Elevate the regularly used forms and touchpoints to the homepage, so self-service could stand as a viable path, in a context where call center costs were prohibitive. Recommend a rebrand, so the portal was not held back by a name associated with fulfillment delays. Leave the agency with a redesign, a two-year modernization roadmap, and a clear picture of where the portal could improve.",
     constraint:
-      "A cleared on-prem self-service portal competing with a high-SLA call center. Severity and nicknames stay composite. No system or vendor names.",
+      "A cleared, secure portal already in use, designed alongside an established call center model. We could not name the platform vendor or the clearance level in this account. The call center's strength was a fact to design with, not a failure to blame. The eight-week window was real, and the two-year roadmap had to be something the agency could use after we left.",
     approach: [
-      "Heuristic evaluation against real task flows",
-      "Prioritized findings into quick wins and multi-year bets",
-      "Briefed stakeholders on adoption risks and sequencing",
+      "I worked in tandem with my director on most of the work.",
+      "My clearance gave me access to observe the call center, so I could understand why it was more convenient than self-service.",
+      "We audited the portal and wrote a detailed findings deck, plus an executive brief on opportunities for improvement.",
+      "We redesigned the homepage and four high-value interior pages, including the fulfillment form and the catalog, and we elevated regularly used forms and touchpoints to the homepage. The interior pages used out-of-the-box widgets. The homepage was a highly customized experience.",
+      "We recommended an admin dashboard that tracked fulfillment status: on time, nearing threshold, and breached.",
+      "We produced a style guide with a Section 508 compliance color grid, tokens, and typography, and we recommended rebranding the portal.",
+      "I built an HTML prototype to walk through the navigation.",
+      "We delivered a two-year modernization roadmap.",
     ],
     reflection:
-      "Great UX isn’t about perfect freedom, it’s about strategic influence. An eight-week lens can still shape years of modernization.",
+      "The work was an audit of a portal that was already in place, designed alongside an established call center model, not a clean-slate design. I worked in tandem with my director on most of it. The call center was doing its job well, and that was why self-service was hard to choose, even as the customer and our larger team told us that call center costs were prohibitive. In eight weeks we could still leave a redesign, a style guide, a fulfillment dashboard recommendation, and a two-year modernization roadmap the agency could use. My clearance gave me access to observe the call center, and I built the HTML prototype so the navigation could be walked through, not only described.",
   },
   {
     slug: "doi-platform-constraints",
@@ -1366,6 +1412,7 @@ export const cases: CaseStudy[] = [
 /** Old public slugs that should resolve to the current case. */
 export const caseRedirects: Record<string, string> = {
   "espn-x-games-apps": "facebook-apps-adobe-social",
+  "intel-portal-audit": "federal-portal-audit",
 };
 
 export function getFeaturedCases() {

@@ -27,8 +27,8 @@ export const site = {
       label: "500+ engineering hours saved on the mission platform suite",
     },
     {
-      value: "8 weeks → 2 years",
-      label: "Heuristic audit that shaped a multi-year portal roadmap",
+      value: "Eight weeks",
+      label: "Findings, a redesign, and a two-year modernization roadmap",
     },
   ],
   cta: {
@@ -54,7 +54,7 @@ export const site = {
   ],
   featuredCaseSlugs: [
     "dow-platform-migration-mvp",
-    "intel-portal-audit",
+    "federal-portal-audit",
     "dow-platform-modernization",
     "star-ccm-design-practice",
     "star-ccm-discovery-workshop",

@@ -391,7 +391,7 @@ Deliverables:
 | `/portfolio-collections/my-portfolio/total-experience-project-for-the-department-of-state` | `/work/state-total-experience` |
 | `/portfolio-collections/my-portfolio/mission-critical-defense-platform-…` | `/work/dow-platform-modernization` |
 | *(new — no Wix URL)* | `/work/dow-platform-migration-mvp` |
-| `/portfolio-collections/my-portfolio/heuristic-audit-of-top-secret-intelligence-portal` | `/work/intel-portal-audit` |
+| `/portfolio-collections/my-portfolio/heuristic-audit-of-top-secret-intelligence-portal` | `/work/federal-portal-audit` |
 | Remaining Wix case URLs | Matching `/work/[slug]` or `/work` archive |
 
 Export full list from Wix sitemaps during G0.

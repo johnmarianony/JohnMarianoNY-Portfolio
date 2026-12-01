@@ -24,9 +24,9 @@ const principles = [
   },
   {
     title: "Let a short diagnostic set a long plan",
-    body: "I led an eight-week heuristic audit of a classified self-service portal. The work sequenced quick wins for adoption and a two-year modernization roadmap.",
-    href: "/work/intel-portal-audit",
-    link: "Heuristic Audit: Federal Mission Portal",
+    body: "I was the UX lead for an eight-week audit of a secure self-service portal. In those eight weeks we delivered findings, a redesign, and a two-year modernization roadmap.",
+    href: "/work/federal-portal-audit",
+    link: "Secure Portal Audit: Federal Agency",
   },
   {
     title: "Ship the first win so the larger contract can follow",
