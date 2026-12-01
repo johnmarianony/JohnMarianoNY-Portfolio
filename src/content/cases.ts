@@ -29,9 +29,11 @@ export type CaseArtifact = {
   /**
    * Mid-story slot. Index 0 is the hero, unless the case uses an outcome
    * postcard and skips the in-page hero figure.
+   * "pair" images render together after Approach.
+   * "constraint" images render immediately after the Constraint beat.
    * Unset artifacts after the hero stay in the end gallery.
    */
-  slot?: "challenge" | "approach" | "outcome";
+  slot?: "challenge" | "approach" | "outcome" | "constraint" | "pair";
 };
 
 export type CaseMetric = {
@@ -105,80 +107,126 @@ export const processSteps = [
 export const cases: CaseStudy[] = [
   {
     slug: "dow-platform-migration-mvp",
-    title: "Platform Migration MVP: Federal Defense Organization",
-    client: "Federal Defense Organization",
+    title: "Platform Migration MVP",
+    client: "Federal client",
     sector: "Federal",
-    role: "UX / platform design & requirements (delivery team)",
-    dates: "2025–2026",
+    role: "Lead designer and lead BA",
+    dates: "",
     featured: true,
     order: 1,
-    proof: "$820M · 5-year contract",
+    proof: "$820M, five-year contract",
     clearance: "sterilized",
     platforms: ["Platform migration", "MVP delivery"],
     tags: ["Requirements", "Delivery"],
     dowAccent: true,
-    thumb: "/images/cases/artifacts/platform-migration-mvp-artifact.webp",
+    thumb: "/images/cases/dow-platform-migration-mvp.jpg",
     thumbAlt:
-      "Paper matrix taped to a wall, sorting what moved first from what was deliberately deferred",
+      "Printed two-lane timeline on a conference table, with a leadership-demo milestone and a parallel redesign track.",
     teaser:
-      "Design and requirements for a platform migration MVP that helped win an $820M, five-year contract.",
+      "I joined a federal client engagement to migrate IT support, requests, and fulfillment from a legacy work-tracking tool to an enterprise IT service management platform, working as lead designer and lead BA on an out-of-the-box-first MVP that helped win an $820M, five-year contract.",
     summary:
-      "Integral to a delivery team shaping design and requirements for a platform design and migration MVP that helped win an $820M, five-year contract.",
+      "For a federal client, I helped migrate IT support, requests, and fulfillment from a legacy work-tracking tool to an enterprise IT service management platform. I joined as lead designer and lead BA, kept the work close to out-of-the-box platform capabilities, adapted the portal to the platform vendor's own design system without missing a leadership demo, and helped the team deliver an MVP, plus reporting dashboards and SLAs beyond the original scope, that contributed to an $820M, five-year contract. I carried the work forward onto the main contract.",
     metrics: [
       { value: "$820M", label: "5-year contract the MVP helped win" },
-      { value: "MVP", label: "Platform design & migration path" },
-      { value: "Federal", label: "Federal Defense Organization delivery team" },
+      { value: "Lead designer and lead BA", label: "Out-of-the-box ITSM MVP" },
     ],
     artifacts: [
       {
         src: "/images/cases/artifacts/platform-migration-mvp-artifact.webp",
-        alt: "Paper matrix taped to a wall, sorting what moved first from what was deliberately deferred",
-        caption: "What moved first, and what was deliberately left for later",
-        width: 1920,
-        height: 1080,
-      },
-      {
-        src: "/images/cases/dow-platform-migration-mvp-2.jpg",
-        alt: "Sterilized before-to-after platform consolidation diagram",
-        caption: "From tangled legacy nodes to a clearer target platform",
-      },
-      {
-        src: "/images/cases/dow-platform-migration-mvp-5.jpg",
-        alt: "Consolidation sketch of tangled legacy channels becoming request, approval, and knowledge paths on one record",
+        alt: "Printed two-lane timeline on a conference table, with a leadership-demo milestone on the first track and a parallel redesign track.",
         caption:
-          "Legacy to Mission Service Center, eight channels become three paths on one record",
-        slot: "challenge",
+          "Two tracks: finish the approved design for the leadership demo, and redesign to the vendor's design system in parallel.",
+        width: 2400,
+        height: 1350,
       },
       {
-        src: "/images/cases/dow-platform-migration-mvp-4.jpg",
-        alt: "Value by migration-risk board marking what shipped in the MVP and what was deferred with a trigger",
+        src: "/images/cases/artifacts/mvp-portal-a-ootb.webp",
+        alt: "Desktop homepage mockup of an IT service portal in a one-column official layout, with a hero search, task tiles including an IT Support Form, a Catalog section, and a Knowledge Center list.",
+        caption: "First approved design: one column, out of the box.",
+        width: 1600,
+        height: 1787,
+        slot: "pair",
+      },
+      {
+        src: "/images/cases/artifacts/mvp-portal-b-redesign.webp",
+        alt: "Desktop homepage mockup of an IT service portal in a two-column layout, with a large request headline and catalog on the left and a My Items panel of approvals and tracked requests on the right.",
+        caption: "Redesign aligned to the vendor design system: two columns, with My Items.",
+        width: 1600,
+        height: 2216,
+        slot: "pair",
+      },
+      {
+        src: "/images/cases/artifacts/mvp-portal-b-redesign-dark.webp",
+        alt: "Dark-theme desktop homepage mockup of the redesigned two-column IT service portal, with high-contrast text and status labels that do not rely on color alone.",
+        caption: "Dark theme, 508-friendly variant of the redesigned homepage.",
+        width: 1600,
+        height: 2216,
+        slot: "constraint",
+      },
+      {
+        src: "/images/cases/artifacts/mvp-ootb-triage.webp",
+        alt: "Printed triage sheet in a project folder, sorting standard platform paths from custom work that was avoided or deferred.",
+        caption: "Out-of-the-box first: tickets, requests, and fulfillment on standard platform paths.",
+        width: 2400,
+        height: 1350,
+        slot: "outcome",
+      },
+      {
+        src: "/images/cases/artifacts/mvp-scope-beyond.webp",
+        alt: "Printed scope sheet with reporting dashboards for ticket volume, request status, and fulfillment time, and SLA tracking for incidents and requests, marked beyond scope.",
         caption:
-          "Value × risk, what moved first, and a not-yet list with a trigger on each deferral",
-        slot: "approach",
+          "Reporting dashboards for ticket volume, request status, and fulfillment time, and SLA tracking for incidents and requests, stamped beyond the original scope.",
+        width: 2400,
+        height: 1350,
+        slot: "outcome",
+      },
+      {
+        src: "/images/cases/artifacts/mvp-sg-color-palette.webp",
+        alt: "Style-guide board of an IT service portal color palette in light and dark, with token names and hex values.",
+        caption: "Color palette for the redesigned portal, with light and dark tokens.",
+        width: 1600,
+        height: 1900,
+      },
+      {
+        src: "/images/cases/artifacts/mvp-sg-component-states.webp",
+        alt: "Style-guide board of buttons, inputs, tiles, chips, navigation links, and checkboxes in default, hover, focus, active, disabled, and error states.",
+        caption: "Component states for buttons, inputs, tiles, and status chips.",
+        width: 1600,
+        height: 1491,
+      },
+      {
+        src: "/images/cases/artifacts/mvp-sg-portal-workflows.webp",
+        alt: "Style-guide board of three portal journeys, from the homepage to the IT Support Form, an approval, and a knowledge article.",
+        caption: "Portal workflows: IT Support Form, approvals, and the Knowledge Center.",
+        width: 1600,
+        height: 1367,
       },
     ],
     pullQuote:
-      "The win wasn’t a launch screenshot, it was a contract-shaped outcome built under constraint.",
+      "We hit every deadline, aligned the portal to the vendor's design system, and delivered more than the original scope.",
     outcomes: [
-      "Design and requirements contributed to an MVP that supported an $820M, 5-year award",
-      "Platform migration framing clarified scope under delivery pressure",
-      "Sterilized public narrative, deeper walkthrough available on request",
+      "All deadlines were met, including the leadership demo and the start of development on the vendor design system",
+      "The portal stayed close to out-of-the-box platform capabilities and was redesigned to the vendor's design system without dropping the first delivery",
+      "We delivered dashboards and SLAs that gave leadership visibility into support performance from day one, beyond the original scope",
+      "The work helped win an $820M, five-year contract",
+      "I carried the work forward onto the main contract",
     ],
     context:
-      "A high-stakes Federal Defense Organization platform modernization effort required a credible MVP path, design and requirements tight enough to de-risk migration, clear enough for executive decision-making.",
+      "A federal client was moving IT support, requests, and fulfillment from a legacy work-tracking tool onto an enterprise IT service management platform. The portal had to use as much out-of-the-box functionality as possible. As the portal's scope came into focus, the team added a dedicated lead designer. I joined in that role, and as lead BA, to gather requirements and give the delivery team a design and a plan it could build from.",
     problem:
-      "The migration was already about three months behind. Legacy workflows were tangled, and the customer risk was not a pretty homepage. It was picking the wrong work first and burning the follow-on.",
+      "When I joined, access and onboarding timelines had left the schedule about three months behind the original plan. IT support, requests, and fulfillment still ran in the legacy work-tracking tool, and the new service management portal needed both a design lead and a BA close to the requirements. The risk was not a polished homepage. It was spending the remaining time on the wrong work, or customizing more than the platform required, before we had an approved design the team could develop.",
     opportunity:
-      "Rank what to move by mission value and migration risk, put a clear Not yet list on the table, and ship an MVP path into a Mission Service Center that helped win the multi-year follow-on (~$800M class).",
+      "Get an approved design into development, stay with out-of-the-box platform capabilities, and give leadership a demo of the portal's features on the date we had committed to. When the customer saw an opportunity to align with the platform vendor's own design system, we adapted: finish development on the first approved design so the demo could go ahead, and redesign the portal to that system so the next build could start on the heels of the demo. The MVP, and dashboards and SLAs that gave leadership visibility into support performance from day one, helped the team win an $820M, five-year contract. Public materials on that award include service desk capabilities, which is why a working IT support and request portal, delivered on time and close to the platform, mattered.",
     constraint:
-      "We were moving into a standard ITSM-class platform, not a custom build. That meant using what the platform already offered for tickets, catalogs, and day-one service paths. Design stayed dark and 508-friendly so it would clear a federal review, not win an awards deck.",
+      "Use as much out-of-the-box functionality on the enterprise IT service management platform as possible. Tickets, requests, and fulfillment had to land on standard platform paths, not a custom build. After the first design was approved and in development, we also needed to align the portal with the vendor's design system, and do that without slipping the leadership demo of the features already in flight. The portal used a dark theme and 508-friendly patterns so it would be ready for federal review.",
     approach: [
-      "Partnered inside the delivery team on platform design and requirements",
-      "Framed migration MVP outcomes for leadership and engineering alignment",
-      "Kept artifacts clearance-safe for public storytelling",
+      "Joined as lead designer and lead BA, gathering requirements and shaping the portal so the team could close the gap in the plan",
+      "Designed an out-of-the-box-first IT support, request, and fulfillment portal on the enterprise service management platform, and took it through initial approval into development",
+      "When the customer saw an opportunity to align with the vendor's design system, I ran two tracks at once: complete development on the approved design for the leadership demo, and redesign the portal to that system so development could start right after the demo",
+      "After we met the demo date, we also delivered reporting dashboards for ticket volume, request status, and fulfillment time, so leadership could see service health at a glance, and SLA definitions and tracking for incidents and requests, with response and resolution targets built into the platform. Neither was in the initial scope",
     ],
     reflection:
-      "The win wasn’t a launch screenshot, it was a contract-shaped outcome built from disciplined platform design under constraint. Full narrative expanding as sterilized details are cleared.",
+      "The work was not a single design pass. It was staying close to the platform, adapting when the customer wanted the vendor's design system, and still hitting the demo. The dashboards and SLAs, which gave leadership visibility into support performance from day one, were how we went past the original scope. I carried that work forward onto the main contract. At this scale, delivery is design work: keep the first commitment, make room for the better system, and leave the client with more than they asked for.",
   },
   {
     slug: "intel-portal-audit",

@@ -1176,6 +1176,19 @@ main:focus {
   align-items: start;
 }
 
+.fig-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  margin: 64px 0;
+}
+
+.fig-pair .fig,
+.fig-pair .case-figure {
+  margin: 0;
+}
+
 .pc-pair .pc,
 .pc-pair .case-postcard {
   width: auto;
@@ -1555,6 +1568,7 @@ main:focus {
   .beats,
   .case-beats,
   .pc-pair,
+  .fig-pair,
   .nc,
   .fig.wall,
   .case-figure--wall {

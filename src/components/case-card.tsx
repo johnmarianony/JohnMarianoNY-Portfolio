@@ -36,7 +36,8 @@ export function CaseCard({
       </div>
       <div className="b">
         <p className="label muted meta">
-          {study.client} · {study.dates}
+          {study.client}
+          {study.dates ? ` · ${study.dates}` : ""}
         </p>
         <h3>{study.title}</h3>
         <dl>
