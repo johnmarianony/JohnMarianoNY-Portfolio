@@ -50,8 +50,8 @@ export default function HomePage() {
               <h2>Experience marks the spot</h2>
             </div>
             <p>
-              Six featured engagements, image-first and outcome-led. Federal Defense
-              Organization work first; sterilized artifacts in place of cleared screens.
+              Six featured engagements, image-first and outcome-led. Federal
+              work first; sterilized artifacts in place of cleared screens.
             </p>
           </div>
 

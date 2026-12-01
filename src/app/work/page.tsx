@@ -5,7 +5,7 @@ import { getAllCases, getFeaturedCases } from "@/content/cases";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected platform experience and UX strategy case studies, federal, Federal Defense Organization, and enterprise.",
+    "Selected platform experience and UX strategy case studies, federal, defense, and enterprise.",
   alternates: { canonical: "/work" },
 };
 
