@@ -206,8 +206,15 @@ export default async function CasePage({ params }: Props) {
   const challengeArts = storyArtifacts.filter((art) => art.slot === "challenge");
   const approachArts = storyArtifacts.filter((art) => art.slot === "approach");
   const outcomeArts = storyArtifacts.filter((art) => art.slot === "outcome");
+  const constraintArts = storyArtifacts.filter((art) => art.slot === "constraint");
+  const pairArts = storyArtifacts.filter((art) => art.slot === "pair");
   const galleryArts = storyArtifacts.filter(
-    (art) => art.slot !== "challenge" && art.slot !== "approach" && art.slot !== "outcome",
+    (art) =>
+      art.slot !== "challenge" &&
+      art.slot !== "approach" &&
+      art.slot !== "outcome" &&
+      art.slot !== "constraint" &&
+      art.slot !== "pair",
   );
   const forAnchor = (anchor: CasePostcardData["anchor"]) =>
     postcards.filter((card) => card.anchor === anchor);
@@ -253,15 +260,15 @@ export default async function CasePage({ params }: Props) {
               <p>{study.proof}</p>
             </div>
             <div>
-              <p className="label">Duration · Platform</p>
+              <p className="label">{study.dates ? "Duration · Platform" : "Platform"}</p>
               <p className="m">
-                {study.dates}
-                {study.platforms.length > 0 ? (
+                {study.dates ? (
                   <>
+                    {study.dates}
                     <br />
-                    {study.platforms.join(" · ")}
                   </>
                 ) : null}
+                {study.platforms.length > 0 ? study.platforms.join(" · ") : null}
                 {study.clearance === "sterilized" ? (
                   <>
                     <br />
@@ -318,6 +325,9 @@ export default async function CasePage({ params }: Props) {
               opportunity={study.opportunity}
               constraint={study.constraint}
             />
+            {constraintArts.map((art) => (
+              <CaseFigure key={art.src} art={art} layout="stack" />
+            ))}
           </section>
 
           <PostcardRun cards={forAnchor("context")} eagerFirst />
@@ -347,6 +357,13 @@ export default async function CasePage({ params }: Props) {
           {approachArts.map((art) => (
             <CaseFigure key={art.src} art={art} layout="stack" />
           ))}
+          {pairArts.length > 0 ? (
+            <div className="fig-pair">
+              {pairArts.map((art) => (
+                <CaseFigure key={art.src} art={art} layout="stack" />
+              ))}
+            </div>
+          ) : null}
 
           <PostcardRun cards={forAnchor("outcome")} />
           {outcomeArts.map((art) => (
