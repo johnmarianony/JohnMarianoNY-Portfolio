@@ -214,9 +214,11 @@ export const cases: CaseStudy[] = [
         height: 1080,
       },
       {
-        src: "/images/cases/intel-portal-audit-2.jpg",
-        alt: "Sterilized quick-wins to multi-year roadmap timeline",
+        src: "/images/cases/artifacts/audit-roadmap-artifact.webp",
+        alt: "Index cards on a cork wall in Now, Next, and Later rows, from plain-language errors and confirmation IDs to the desk becoming the assisted channel",
         caption: "Quick wins now, structural bets across a two-year arc",
+        width: 1920,
+        height: 1080,
       },
       {
         src: "/images/cases/intel-portal-audit-3.jpg",
@@ -443,9 +445,18 @@ export const cases: CaseStudy[] = [
         height: 1080,
       },
       {
-        src: "/images/cases/dow-platform-modernization-2.jpg",
-        alt: "Sterilized dual-path journey merge map",
-        caption: "Field pins that earned the right to change the workflow",
+        src: "/images/cases/artifacts/mps-outcomes-artifact.webp",
+        alt: "Printed outcomes sheet on a field clipboard with +65% satisfaction and 500+ engineering hours circled in marker, plus a before and after note",
+        caption: "Field outcomes, and the research that earned the right to change the workflow",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/images/cases/artifacts/mps-dual-path-roadmap.webp",
+        alt: "Gantt on a glass wall with an expert path lane and a guided path lane across research, plan, and suite phases, both on one shared foundation",
+        caption: "Dual path on one foundation, expert tools beside guided flows",
+        width: 1920,
+        height: 1080,
       },
       {
         src: "/images/cases/dow-platform-modernization-4.jpg",
