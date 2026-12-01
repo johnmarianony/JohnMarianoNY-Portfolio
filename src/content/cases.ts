@@ -414,76 +414,113 @@ export const cases: CaseStudy[] = [
     title: "Total Experience Strategy: Federal Agency",
     client: "Federal Agency",
     sector: "Federal",
-    role: "UX strategy lead / team lead",
-    dates: "2024",
+    role: "UX strategy lead",
+    dates: "",
     featured: false,
     order: 8,
-    proof: "Quiet impact: research & framework left behind when launch wasn’t ready",
+    proof:
+      "Delivered a platform recommendation and a buyer's guide, and the agency chose to continue its audit before deciding.",
     clearance: "sterilized",
-    platforms: ["Total Experience", "Multi-platform evaluation"],
+    platforms: ["Platform evaluation"],
     tags: ["Strategy", "Leadership"],
-    thumb: "/images/cases/artifacts/total-experience-artifact.webp",
+    thumb: "/images/cases/state-total-experience.jpg",
     thumbAlt:
-      "Taped printout mapping HR, admin, and service as one system, with the breaks in the handoffs",
+      "Printed recommendation memo on a desk, recommending Platform B after a screen of 10+ platforms narrowed to a top 3, with no vendor names.",
     teaser:
-      "Led Total Experience through fog and election clocks, quiet impact when launch wasn’t ready.",
+      "I led a two-stream effort for a federal agency: an audit of current applications and requirements, and an evaluation of licensed platforms and their competitors. I delivered a platform recommendation and a buyer's guide, and the agency chose to continue its audit to better understand its technology requirements before deciding.",
     summary:
-      "Led Total Experience through fog, election clocks, and no chosen platform, quiet impact: research and framework left behind when launch wasn’t ready.",
+      "For a federal agency, applications were licensed across units with no unified way of using them. Licenses were often specific to a unit, and different providers were sometimes licensed for tools whose use was essentially the same, including overlapping enterprise productivity and data platforms. The inauguration complicated approvals and accelerated our deadlines. I led a team of three, myself, another designer, and a business analyst, that ran two streams in tandem. One stream was an audit of the units: what they were using, what they were required to deliver or fulfill, and whom they needed approvals for or from. I also coordinated with a larger requirements gathering team that was auditing units for a separate effort, so we could pull their data into our work and share our data with theirs. The other stream identified a platform that could house the future solution. We evaluated currently licensed platforms and their competitors against requirements, including FedRAMP authorization, a roadmap to FedRAMP their AI features, cost per license, ease of use, and ease of integration with other applications, including through APIs. From that evaluation I pitched a buyer's guide that grew out of the audit of the different platforms, and the client received it well. I focused on identifying the platform while coordinating requirements collection from the audit, and I mentored my client point of contact to ease a bottleneck. I delivered a platform recommendation, and the agency chose to continue its audit to better understand its technology requirements before deciding.",
     metrics: [
-      { value: "TX", label: "Total Experience vision" },
-      { value: "Fog", label: "No stack; shifting leadership" },
-      { value: "Quiet", label: "Impact without a launch" },
+      { value: "Two streams", label: "Audit and platform evaluation in tandem" },
+      { value: "FedRAMP", label: "Authorization and an AI roadmap" },
+      {
+        value: "Recommendation",
+        label: "Delivered; the agency continued its audit before deciding",
+      },
     ],
     artifacts: [
       {
         src: "/images/cases/artifacts/total-experience-artifact.webp",
-        alt: "Taped printout mapping HR, admin, and service as one system, with the breaks in the handoffs",
-        caption: "HR, admin, and service as one system, with the breaks in the handoffs",
-        width: 1920,
-        height: 1080,
-      },
-      {
-        src: "/images/cases/state-total-experience-2.jpg",
-        alt: "Sterilized ambiguity-to-clarity strategy board",
-        caption: "From ambiguity fog to a reusable decision framework",
-      },
-      {
-        src: "/images/cases/state-total-experience-3.jpg",
-        alt: "Ecosystem map of one employee journey across people, workplace, and service desks, with handoff breaks",
+        alt: "Photoreal printed memo recommending Platform B after a screen of 10+ platforms narrowed to a top 3, with reasons, risks, next steps, and a compact illustrative comparison, and no vendor names or numeric scores.",
         caption:
-          "Ecosystem handoff map, one journey, and the breaks are in the handoffs",
-        slot: "challenge",
+          "Final recommendation: 10+ platforms screened, then a top 3 compared, with Platform B recommended. The agency continues its audit to better understand its technology requirements before deciding.",
+        width: 2400,
+        height: 1350,
       },
       {
-        src: "/images/cases/state-total-experience-4.jpg",
-        alt: "Non-launch board showing a frozen go-live and the criteria, roadmap, and owner left for the next team",
+        src: "/images/cases/artifacts/state-total-experience-scorecard.webp",
+        alt: "Comparison board with a longlist labeled 10+ platforms screened, a matrix of Platform A, Platform B, and Platform C, Platform B marked Recommended, and no numeric scores or vendor names.",
         caption:
-          "Non-launch pivot, go-live left the table; the handoff is what the next team can carry",
+          "10+ platforms screened, then narrowed to a top 3. Platform B is the recommendation. Illustrative marks, and names withheld.",
+        width: 1600,
+        height: 1166,
         slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/state-total-experience-streams.webp",
+        alt: "Briefing board of two workstreams in tandem, an audit stream and a platform evaluation stream that narrows 10+ platforms to a top 3 and a recommendation, including coordination with a larger requirements gathering team, with no real org names.",
+        caption:
+          "Two streams in tandem: an audit of use, requirements, and approvals, including a two-way data exchange with a larger requirements team, and a platform evaluation that screened 10+ platforms, compared a top 3, and fed a recommendation and a buyer's guide.",
+        width: 1600,
+        height: 1166,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/state-total-experience-requirements.webp",
+        alt: "Requirements and approvals swimlane showing what units were using, what they had to deliver, whom they needed approvals from, and a data exchange with a larger requirements team, with no real agency, unit, or people names.",
+        caption:
+          "What units were using, what they had to deliver, and whom they needed approvals from or for, plus a two-way data exchange with a larger requirements gathering team on a separate effort.",
+        width: 1600,
+        height: 1166,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/state-total-experience-overlap.webp",
+        alt: "Briefing matrix showing illustrative overlap of generic tool categories across units, including document collaboration, case tracking, and analytics, with no vendor names and no license counts.",
+        caption:
+          "Overlap by capability: the same kinds of work were licensed in more than one unit, an opportunity to consolidate, and a finding that informed the recommendation.",
+        width: 1600,
+        height: 1166,
+        slot: "approach",
+      },
+      {
+        src: "/images/cases/artifacts/state-total-experience-guide.webp",
+        alt: "Buyer's guide spread with how-to-use guidance, a recap of 10+ platforms screened, and filled-in entries for Platform A, Platform B, and Platform C, Platform B marked Recommended, and no invented scores or vendor names.",
+        caption:
+          "A buyer's guide that grew out of the audit of the different platforms, pitched to the client and received well, covering the top 3 after a screen of 10+, with Platform B recommended.",
+        width: 1600,
+        height: 1166,
+        slot: "outcome",
       },
     ],
     pullQuote:
-      "This wasn’t just designing screens, it was designing ecosystems.",
+      "I delivered a platform recommendation, and the agency chose to continue its audit so it could decide from a clearer picture of its requirements.",
     outcomes: [
-      "Unifying vision across HR, admin, and service delivery",
-      "Reusable framework influencing later platform decisions",
-      "Mentored a team of three through ambiguous client leadership",
+      "A two-stream audit of current use, requirements, and approvals, run in tandem with a platform evaluation, including coordination with a larger requirements gathering team on a separate effort",
+      "A comparison of currently licensed platforms and their competitors against FedRAMP, AI authorization roadmaps, cost, ease of use, and integration",
+      "A buyer's guide, grown out of the platform evaluation, that I pitched and the client received well",
+      "I delivered a platform recommendation, and the agency chose to continue its audit to better understand its technology requirements before deciding",
+      "Mentored the client point of contact to ease a bottleneck",
     ],
     context:
-      "No pre-selected tech stack, shifting client leadership, and an inauguration clock. Ambiguity wasn’t a phase, it was the operating environment.",
+      "A federal agency had many applications licensed across its units, with no unified way of using them. Many licenses were specific to a unit, and different providers were sometimes licensed for tools whose use was essentially the same, including overlapping enterprise productivity and data platforms. That overlap was an opportunity to consolidate toward a shared future platform. The inauguration complicated approvals and accelerated our deadlines.",
     problem:
-      "The client had not picked a platform, leadership kept changing, and a hard political deadline was coming. Nobody could design the \"real\" product yet, but the work still had to move.",
+      "The agency needed a clearer picture of what units were using, what they were required to deliver or fulfill, and whom they needed approvals for or from, before a shared platform could be recommended. Currently licensed platforms and their competitors still had to be evaluated against the same requirements, including FedRAMP authorization, a roadmap to FedRAMP their AI features, cost, ease of use, and integration. The inauguration complicated those approvals and accelerated the deadlines for that work.",
     opportunity:
-      "When go-live left the table, redefine the win: leave-behinds the next team can decide from. Buyers guide, fog-to-frame roadmap, mentored judgment that outlasts a frozen launch.",
+      "Run two streams in tandem: an audit of current use, requirements, and approvals, including coordination with a larger requirements gathering team on a separate effort, and an evaluation of licensed platforms and their competitors, so a platform recommendation could be delivered. A buyer's guide could grow out of that platform evaluation. Mentoring the client point of contact would ease a bottleneck in that work.",
     constraint:
-      "No stack selected. Platform choice stayed open while Total Experience framing still had to move.",
+      "Stay inside a public story that names no products, vendors, agencies, or the separate effort of the larger requirements gathering team. The evaluation had to consider currently licensed platforms and their competitors, and those platforms had to meet requirements including FedRAMP authorization and a roadmap to FedRAMP their AI features. Approvals were more complicated, and deadlines were tighter, because of the inauguration. Familiar product categories, such as enterprise productivity and data platforms, can stand in for the real vendor names.",
     approach: [
-      "Weekly trust-building with the primary stakeholder",
-      "Close mentorship for junior designers",
-      "Outcomes over deliverables, value leadership could carry forward",
+      "Led a team of three, myself, another designer, and a business analyst, with my main focus on identifying a platform that could house the future solution",
+      "Coordinated requirements collection from an audit of what units were using, what they were required to deliver or fulfill, and whom they needed approvals for or from",
+      "Coordinated with a larger requirements gathering team that was auditing units for a separate effort, pulling their data into our work and sharing our data with theirs",
+      "Evaluated currently licensed platforms and their competitors against FedRAMP authorization, a roadmap to FedRAMP their AI features, cost per license, ease of use, and ease of integration with other applications, including through APIs",
+      "Pitched a buyer's guide that grew out of the audit of the different platforms",
+      "Mentored my client point of contact to ease a bottleneck",
+      "Delivered a platform recommendation",
     ],
     reflection:
-      "This wasn’t just designing screens, it was designing ecosystems. Success can be quiet impact when launch isn’t ready.",
+      "The work was two streams in tandem, not a redesign of every application at once. The inauguration complicated approvals and accelerated our deadlines, so a clear picture of use, requirements, and platforms mattered even more. I led a team of three, myself, another designer, and a business analyst. The audit showed what units were using, what they had to deliver, and where approvals sat, and it included coordination with a larger requirements gathering team on a separate effort, so data could move both ways. The evaluation compared licensed platforms and their competitors against the same requirements, including FedRAMP and a path to authorize AI features. From that work I pitched a buyer's guide, and the client received it well. Mentoring my client point of contact helped ease a bottleneck so that work could keep moving. I delivered a platform recommendation, and the agency chose to continue its audit to better understand its technology requirements before deciding. That was a deliberate, informed choice, and it left the agency in a better position to decide.",
   },
   {
     slug: "dow-platform-modernization",
