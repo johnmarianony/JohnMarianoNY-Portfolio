@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CaseArchive, CaseCard } from "@/components/case-card";
 import { FeaturedCase } from "@/components/featured-case";
 import { Hero } from "@/components/hero";
+import { ProofStrip } from "@/components/proof-strip";
 import { getAllCases, getFeaturedCases } from "@/content/cases";
 import { site } from "@/content/site";
 
@@ -41,6 +42,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <ProofStrip />
 
       <section className="sec" id="selected-work">
         <div className="wrap">
