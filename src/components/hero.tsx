@@ -19,6 +19,24 @@ export function Hero() {
   return (
     <>
       <section className="hero">
+        <div className="hero-bg" aria-hidden="true">
+          <picture>
+            <source
+              media="(max-width: 900px)"
+              srcSet="/images/hero/long-island-network-1600.webp"
+              type="image/webp"
+            />
+            <source srcSet="/images/hero/long-island-network.png" type="image/png" />
+            <img
+              src="/images/hero/long-island-network.png"
+              alt=""
+              width={2560}
+              height={1200}
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div className="hero-shade" aria-hidden="true" />
         <div className="wrap">
           <div>
             <p className="label">{site.eyebrow}</p>

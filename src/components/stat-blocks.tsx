@@ -2,12 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import type { CaseStat } from "@/content/cases";
+import { animateCount, easeOutCubic, splitLeadingNumber, COUNT_MS } from "@/lib/count-up";
 
-const DURATION_MS = 1200;
 const THRESHOLD = 0.35;
 
 function isWordSuffix(suffix: string | undefined) {
   return Boolean(suffix && /^\s*[A-Za-z]/.test(suffix));
+}
+
+function visibleValue(stat: CaseStat) {
+  return stat.display ?? `${stat.prefix ?? ""}${stat.value}${stat.suffix ?? ""}`;
 }
 
 export function StatBlocks({ stats }: { stats: CaseStat[] }) {
@@ -20,15 +24,19 @@ export function StatBlocks({ stats }: { stats: CaseStat[] }) {
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const nodes = stats.flatMap((stat, index) => {
+      const source = stat.display ?? String(stat.value);
+      const lead = splitLeadingNumber(source);
+      const el = valueRefs.current[index];
+      return lead && el ? [{ el, lead }] : [];
+    });
+
+    let cancelCount = () => {};
     let frame = 0;
     let played = false;
 
-    const paint = (eased: number) => {
+    const paintBars = (eased: number) => {
       stats.forEach((stat, index) => {
-        const node = valueRefs.current[index];
-        if (node && !stat.display) {
-          node.textContent = String(Math.round(stat.value * eased));
-        }
         const bar = barRefs.current[index];
         if (bar && typeof stat.progress === "number") {
           bar.style.width = `${stat.progress * eased * 100}%`;
@@ -41,11 +49,12 @@ export function StatBlocks({ stats }: { stats: CaseStat[] }) {
         if (played || !entries.some((entry) => entry.isIntersecting)) return;
         played = true;
         observer.disconnect();
-        paint(0);
+        cancelCount = animateCount(nodes);
+        paintBars(0);
         const started = performance.now();
         const step = (now: number) => {
-          const t = Math.min(1, (now - started) / DURATION_MS);
-          paint(1 - (1 - t) ** 3);
+          const t = Math.min(1, (now - started) / COUNT_MS);
+          paintBars(easeOutCubic(t));
           if (t < 1) frame = requestAnimationFrame(step);
         };
         frame = requestAnimationFrame(step);
@@ -56,6 +65,7 @@ export function StatBlocks({ stats }: { stats: CaseStat[] }) {
     observer.observe(root);
     return () => {
       observer.disconnect();
+      cancelCount();
       cancelAnimationFrame(frame);
     };
   }, [stats]);
@@ -65,27 +75,34 @@ export function StatBlocks({ stats }: { stats: CaseStat[] }) {
       <div className="wrap">
         {stats.map((stat, index) => {
           const word = isWordSuffix(stat.suffix);
+          const full = visibleValue(stat);
+          const lead = splitLeadingNumber(stat.display ?? String(stat.value));
           return (
             <div key={`${stat.label}-${index}`} className="stat">
               <b>
-                {stat.display ? (
-                  stat.display
-                ) : (
+                {lead ? (
                   <>
-                    {stat.prefix ?? ""}
-                    <span
-                      ref={(node) => {
-                        valueRefs.current[index] = node;
-                      }}
-                    >
-                      {stat.value}
+                    <span className="sr-only">{full}</span>
+                    <span aria-hidden="true">
+                      {stat.display ? lead.prefix : (stat.prefix ?? "")}
+                      <span
+                        ref={(node) => {
+                          valueRefs.current[index] = node;
+                        }}
+                      >
+                        {stat.display ? lead.digits : stat.value}
+                      </span>
+                      {stat.display ? (
+                        lead.suffix
+                      ) : word ? (
+                        <small>{stat.suffix?.trim()}</small>
+                      ) : (
+                        (stat.suffix ?? "")
+                      )}
                     </span>
-                    {word ? (
-                      <small>{stat.suffix?.trim()}</small>
-                    ) : (
-                      (stat.suffix ?? "")
-                    )}
                   </>
+                ) : (
+                  full
                 )}
               </b>
               <span>{stat.label}</span>
