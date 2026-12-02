@@ -37,6 +37,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: site.titleTag,
+    description: site.metaDescription,
+  },
 };
 
 export default function RootLayout({
