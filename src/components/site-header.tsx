@@ -31,7 +31,7 @@ export function SiteHeader() {
       : pathname === href;
 
   return (
-    <header className="hdr">
+    <header className={`hdr${pathname === "/" ? " hdr--home" : ""}`}>
       <div className="wrap">
         <Link href="/" className="mark" onClick={() => setOpen(false)}>
           {site.name}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MobileHeroPan } from "@/components/mobile-hero-pan";
 import { site } from "@/content/site";
 
 function Headline({ text }: { text: string }) {
@@ -19,6 +20,7 @@ export function Hero() {
   return (
     <>
       <section className="hero">
+        <MobileHeroPan />
         <div className="hero-bg" aria-hidden="true">
           <picture>
             <source
