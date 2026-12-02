@@ -31,7 +31,7 @@ const principles = [
   {
     title: "Ship the first win so the larger contract can follow",
     body: "On a federal platform migration, I joined as lead designer and lead BA, kept the work out-of-the-box first, and ran a parallel redesign without missing a leadership demo. That MVP helped win an $820M, five-year contract.",
-    href: "/work/dow-platform-migration-mvp",
+    href: "/work/platform-migration-mvp",
     link: "Platform Migration MVP",
   },
 ] as const;

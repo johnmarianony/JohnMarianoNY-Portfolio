@@ -106,7 +106,7 @@ export const processSteps = [
 
 export const cases: CaseStudy[] = [
   {
-    slug: "dow-platform-migration-mvp",
+    slug: "platform-migration-mvp",
     title: "Platform Migration MVP",
     client: "Federal client",
     sector: "Federal",
@@ -119,7 +119,7 @@ export const cases: CaseStudy[] = [
     platforms: ["Platform migration", "MVP delivery"],
     tags: ["Requirements", "Delivery"],
     dowAccent: true,
-    thumb: "/images/cases/dow-platform-migration-mvp.jpg",
+    thumb: "/images/cases/platform-migration-mvp.jpg",
     thumbAlt:
       "Printed two-lane timeline on a conference table, with a leadership-demo milestone and a parallel redesign track.",
     teaser:
@@ -353,7 +353,7 @@ export const cases: CaseStudy[] = [
       "The work was an audit of a portal that was already in place, designed alongside an established call center model, not a clean-slate design. I worked in tandem with my director on most of it. The call center was doing its job well, and that was why self-service was hard to choose, even as the customer and our larger team told us that call center costs were prohibitive. In eight weeks we could still leave a redesign, a style guide, a fulfillment dashboard recommendation, and a two-year modernization roadmap the agency could use. My clearance gave me access to observe the call center, and I built the HTML prototype so the navigation could be walked through, not only described.",
   },
   {
-    slug: "doi-platform-constraints",
+    slug: "federal-style-guide-constraints",
     title: "Constrained Platform Design: Federal Agency",
     client: "Federal Agency",
     sector: "Federal",
@@ -365,7 +365,7 @@ export const cases: CaseStudy[] = [
     clearance: "sterilized",
     platforms: ["Enterprise service management", "Low-code"],
     tags: ["Platform", "Mentorship"],
-    thumb: "/images/cases/doi-platform-constraints.jpg",
+    thumb: "/images/cases/federal-style-guide-constraints.jpg",
     thumbAlt: "Printed style-guide structure with wireframe templates for later use.",
     teaser:
       "I designed a scalable style guide for a federal department to use across its programs, folding wireframes in as templates and aligning a public enterprise service management portal with internal low-code workflows.",
@@ -386,7 +386,7 @@ export const cases: CaseStudy[] = [
         height: 1350,
       },
       {
-        src: "/images/cases/artifacts/doi-platform-constraints-icons.webp",
+        src: "/images/cases/artifacts/federal-style-guide-constraints-icons.webp",
         alt: "Icon set for internal low-code workflows, grouped by Public planning program, Field operations program, and Partner program.",
         caption: "Custom icons for the low-code work, aligned to each program's mission and workflows.",
         width: 1600,
@@ -394,7 +394,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/doi-platform-constraints-palette.webp",
+        src: "/images/cases/artifacts/federal-style-guide-constraints-palette.webp",
         alt: "Style-guide board of a color palette and a computed 508 contrast grid, with pass and fail ratings shown as measured.",
         caption: "Color palette and 508 contrast grid for the shared style guide.",
         width: 1600,
@@ -402,7 +402,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/doi-platform-constraints-tokens.webp",
+        src: "/images/cases/artifacts/federal-style-guide-constraints-tokens.webp",
         alt: "Token map showing shared color, type, space, radius, focus, and icon tokens across a public portal and internal low-code workflows.",
         caption:
           "Design tokens tying the enterprise service management portal and the internal low-code workflows together.",
@@ -411,7 +411,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/doi-platform-constraints-programs.webp",
+        src: "/images/cases/artifacts/federal-style-guide-constraints-programs.webp",
         alt: "Three program surfaces sharing one design language, labeled Public planning program, Field operations program, and Partner program, with no product or office names.",
         caption: "Three programs in one design language.",
         width: 1600,
@@ -419,7 +419,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/doi-platform-constraints-catalog.webp",
+        src: "/images/cases/artifacts/federal-style-guide-constraints-catalog.webp",
         alt: "Catalog sorting platform capabilities into native, workaround, and off-limits, tagged for the public portal, internal low-code, or both.",
         caption:
           "Native, workaround, and off-limits on the enterprise service management portal and the internal low-code workflows.",
@@ -456,7 +456,7 @@ export const cases: CaseStudy[] = [
       "The work was not a set of one-off screens. It was a style guide the department could keep using, with the wireframes inside it as templates, and a clear view of what each platform would and would not support. Constraint is the brief. Influence shows up in what gets reused after you leave, including a contract extended on the strength of that alignment.",
   },
   {
-    slug: "state-total-experience",
+    slug: "total-experience-roadmap",
     title: "Total Experience Strategy: Federal Agency",
     client: "Federal Agency",
     sector: "Federal",
@@ -469,7 +469,7 @@ export const cases: CaseStudy[] = [
     clearance: "sterilized",
     platforms: ["Platform evaluation"],
     tags: ["Strategy", "Leadership"],
-    thumb: "/images/cases/state-total-experience.jpg",
+    thumb: "/images/cases/total-experience-roadmap.jpg",
     thumbAlt:
       "Printed recommendation memo on a desk, recommending Platform B after a screen of 10+ platforms narrowed to a top 3, with no vendor names.",
     teaser:
@@ -494,7 +494,7 @@ export const cases: CaseStudy[] = [
         height: 1350,
       },
       {
-        src: "/images/cases/artifacts/state-total-experience-scorecard.webp",
+        src: "/images/cases/artifacts/total-experience-roadmap-scorecard.webp",
         alt: "Comparison board with a longlist labeled 10+ platforms screened, a matrix of Platform A, Platform B, and Platform C, Platform B marked Recommended, and no numeric scores or vendor names.",
         caption:
           "10+ platforms screened, then narrowed to a top 3. Platform B is the recommendation. Illustrative marks, and names withheld.",
@@ -503,7 +503,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/state-total-experience-streams.webp",
+        src: "/images/cases/artifacts/total-experience-roadmap-streams.webp",
         alt: "Briefing board of two workstreams in tandem, an audit stream and a platform evaluation stream that narrows 10+ platforms to a top 3 and a recommendation, including coordination with a larger requirements gathering team, with no real org names.",
         caption:
           "Two streams in tandem: an audit of use, requirements, and approvals, including a two-way data exchange with a larger requirements team, and a platform evaluation that screened 10+ platforms, compared a top 3, and fed a recommendation and a buyer's guide.",
@@ -512,7 +512,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/state-total-experience-requirements.webp",
+        src: "/images/cases/artifacts/total-experience-roadmap-requirements.webp",
         alt: "Requirements and approvals swimlane showing what units were using, what they had to deliver, whom they needed approvals from, and a data exchange with a larger requirements team, with no real agency, unit, or people names.",
         caption:
           "What units were using, what they had to deliver, and whom they needed approvals from or for, plus a two-way data exchange with a larger requirements gathering team on a separate effort.",
@@ -521,7 +521,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/state-total-experience-overlap.webp",
+        src: "/images/cases/artifacts/total-experience-roadmap-overlap.webp",
         alt: "Briefing matrix showing illustrative overlap of generic tool categories across units, including document collaboration, case tracking, and analytics, with no vendor names and no license counts.",
         caption:
           "Overlap by capability: the same kinds of work were licensed in more than one unit, an opportunity to consolidate, and a finding that informed the recommendation.",
@@ -530,7 +530,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/state-total-experience-guide.webp",
+        src: "/images/cases/artifacts/total-experience-roadmap-guide.webp",
         alt: "Buyer's guide spread with how-to-use guidance, a recap of 10+ platforms screened, and filled-in entries for Platform A, Platform B, and Platform C, Platform B marked Recommended, and no invented scores or vendor names.",
         caption:
           "A buyer's guide that grew out of the audit of the different platforms, pitched to the client and received well, covering the top 3 after a screen of 10+, with Platform B recommended.",
@@ -569,7 +569,7 @@ export const cases: CaseStudy[] = [
       "The work was two streams in tandem, not a redesign of every application at once. The inauguration complicated approvals and accelerated our deadlines, so a clear picture of use, requirements, and platforms mattered even more. I led a team of three, myself, another designer, and a business analyst. The audit showed what units were using, what they had to deliver, and where approvals sat, and it included coordination with a larger requirements gathering team on a separate effort, so data could move both ways. The evaluation compared licensed platforms and their competitors against the same requirements, including FedRAMP and a path to authorize AI features. From that work I pitched a buyer's guide, and the client received it well. Mentoring my client point of contact helped ease a bottleneck so that work could keep moving. I delivered a platform recommendation, and the agency chose to continue its audit to better understand its technology requirements before deciding. That was a deliberate, informed choice, and it left the agency in a better position to decide.",
   },
   {
-    slug: "dow-platform-modernization",
+    slug: "mission-platform-modernization",
     title: "Mission Platform Suite: Defense client",
     client: "Defense client",
     sector: "Federal",
@@ -582,7 +582,7 @@ export const cases: CaseStudy[] = [
     platforms: ["Mission platform"],
     tags: ["Platform", "Research"],
     dowAccent: true,
-    thumb: "/images/cases/dow-platform-modernization.jpg",
+    thumb: "/images/cases/mission-platform-modernization.jpg",
     thumbAlt:
       "Three core mission capabilities, File storage, Team chat, and Mission map, with files tied to the map.",
     teaser:
@@ -603,7 +603,7 @@ export const cases: CaseStudy[] = [
         height: 1350,
       },
       {
-        src: "/images/cases/artifacts/dow-platform-modernization-heuristics.webp",
+        src: "/images/cases/artifacts/mission-platform-modernization-heuristics.webp",
         alt: "Briefing board of heuristic findings for a mission platform suite, with where each finding appeared, an NN/g severity rating, and a short recommendation, and no invented percentages.",
         caption:
           "Heuristic findings across the suite, grounded in Nielsen Norman Group heuristics, with where each finding appeared and an NN/g severity rating.",
@@ -612,7 +612,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/dow-platform-modernization-research.webp",
+        src: "/images/cases/artifacts/mission-platform-modernization-research.webp",
         alt: "Briefing board showing conversations with power users and work embedded with development teams, with no real names or units.",
         caption:
           "Conversations with power users, and time embedded with the development teams, to understand pain points and see the whole platform.",
@@ -621,7 +621,7 @@ export const cases: CaseStudy[] = [
         slot: "approach",
       },
       {
-        src: "/images/cases/artifacts/dow-platform-modernization-roadmap.webp",
+        src: "/images/cases/artifacts/mission-platform-modernization-roadmap.webp",
         alt: "Roadmap showing phase 1, with File storage, Team chat, and Mission map made central, and phase 2, a dual path for each additional app, then a merge into a unified, map-first platform that remains the goal.",
         caption:
           "A phase 1 and phase 2 roadmap: core apps made central, then dual path and merge, with a map-first platform as the goal.",
@@ -1413,6 +1413,10 @@ export const cases: CaseStudy[] = [
 export const caseRedirects: Record<string, string> = {
   "espn-x-games-apps": "facebook-apps-adobe-social",
   "intel-portal-audit": "federal-portal-audit",
+  "doi-platform-constraints": "federal-style-guide-constraints",
+  "dow-platform-migration-mvp": "platform-migration-mvp",
+  "dow-platform-modernization": "mission-platform-modernization",
+  "state-total-experience": "total-experience-roadmap",
 };
 
 export function getFeaturedCases() {

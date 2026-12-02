@@ -53,9 +53,9 @@ export const site = {
     },
   ],
   featuredCaseSlugs: [
-    "dow-platform-migration-mvp",
+    "platform-migration-mvp",
     "federal-portal-audit",
-    "dow-platform-modernization",
+    "mission-platform-modernization",
     "star-ccm-design-practice",
     "star-ccm-discovery-workshop",
     "adobe-social-onboarding",
