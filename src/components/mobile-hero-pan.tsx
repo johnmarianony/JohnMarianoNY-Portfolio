@@ -38,15 +38,25 @@ export function MobileHeroPan() {
     const apply = () => {
       frame = 0;
       const header = document.querySelector(".hdr--home");
-      if (header && mobile.matches) header.classList.toggle("is-solid", window.scrollY > 4);
       if (!mobile.matches || reduce.matches) {
         map.style.setProperty("--li-pos", "99% 0%");
+        map.style.setProperty("--li-y", "0px");
+        map.style.setProperty("--li-fade", "1");
+        if (header) header.classList.toggle("is-solid", mobile.matches && hero.getBoundingClientRect().bottom <= 72);
         return;
       }
       const rect = hero.getBoundingClientRect();
-      const range = map.offsetHeight || hero.offsetHeight || 1;
-      const scrolled = Math.min(Math.max(-rect.top, 0), range);
-      map.style.setProperty("--li-pos", positionAt(scrolled / range));
+      const scrolled = Math.max(-rect.top, 0);
+      const range = Math.max(hero.offsetHeight - window.innerHeight * 0.35, 1);
+      const progress = Math.min(scrolled / range, 1);
+      const maxShift = Math.max(hero.offsetHeight - map.offsetHeight, 0);
+      const shift = Math.min(scrolled * 0.9, maxShift);
+      const leave = window.innerHeight * 0.45;
+      const fade = rect.bottom < leave ? Math.max(rect.bottom / leave, 0) : 1;
+      map.style.setProperty("--li-pos", positionAt(progress));
+      map.style.setProperty("--li-y", `${shift.toFixed(1)}px`);
+      map.style.setProperty("--li-fade", fade.toFixed(3));
+      if (header) header.classList.toggle("is-solid", rect.bottom <= 72);
     };
 
     const request = () => {
