@@ -196,7 +196,7 @@ components/
 ### Case frontmatter (MDX)
 
 ```yaml
-slug: doi-platform-constraints
+slug: federal-style-guide-constraints
 title: Designing Within Constraints
 client: Department of the Interior
 sector: Federal
@@ -387,10 +387,10 @@ Deliverables:
 | `/` | `/` |
 | `/contact-2` | `/contact` |
 | `/accessibility-statement` | `/accessibility` |
-| `/portfolio-collections/my-portfolio/user-experience-leadership-for-the-department-of-the-interior` | `/work/doi-platform-constraints` |
-| `/portfolio-collections/my-portfolio/total-experience-project-for-the-department-of-state` | `/work/state-total-experience` |
-| `/portfolio-collections/my-portfolio/mission-critical-defense-platform-…` | `/work/dow-platform-modernization` |
-| *(new — no Wix URL)* | `/work/dow-platform-migration-mvp` |
+| `/portfolio-collections/my-portfolio/user-experience-leadership-for-the-department-of-the-interior` | `/work/federal-style-guide-constraints` |
+| `/portfolio-collections/my-portfolio/total-experience-project-for-the-department-of-state` | `/work/total-experience-roadmap` |
+| `/portfolio-collections/my-portfolio/mission-critical-defense-platform-…` | `/work/mission-platform-modernization` |
+| *(new — no Wix URL)* | `/work/platform-migration-mvp` |
 | `/portfolio-collections/my-portfolio/heuristic-audit-of-top-secret-intelligence-portal` | `/work/federal-portal-audit` |
 | Remaining Wix case URLs | Matching `/work/[slug]` or `/work` archive |
 
@@ -439,7 +439,7 @@ Export full list from Wix sitemaps during G0.
 **New case stub (to create in G0/G3):**
 
 ```yaml
-slug: dow-platform-migration-mvp
+slug: platform-migration-mvp
 title: Platform Design & Migration MVP
 client: War Department (DOW)
 sector: Federal
