@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CasePostcard } from "@/components/case-postcard";
+import { MetricBlocks, OutcomeList } from "@/components/metric-blocks";
 import { StatBlocks } from "@/components/stat-blocks";
 import {
   getAllCases,
@@ -43,7 +44,7 @@ function CaseBeats({
   return (
     <div className="beats">
       {beats.map((beat, index) => (
-        <div key={beat.label} className="beat">
+        <div key={beat.label} className="beat" data-reveal>
           <h3>
             <em>{String(index + 1).padStart(2, "0")}</em>
             {beat.label}
@@ -66,7 +67,7 @@ function CaseFigure({
 }) {
   if (layout === "gallery") {
     return (
-      <figure>
+      <figure data-reveal>
         <div className="frame">
           <Image
             src={art.src}
@@ -84,7 +85,7 @@ function CaseFigure({
   }
 
   return (
-    <figure className={layout === "wall" ? "fig wall" : "fig"}>
+    <figure className={layout === "wall" ? "fig wall" : "fig"} data-reveal>
       <div className="frame">
         <Image
           src={art.src}
@@ -283,21 +284,10 @@ export default async function CasePage({ params }: Props) {
 
       {hasStats && study.stats ? <StatBlocks stats={study.stats} /> : null}
 
-      {metrics.length > 0 ? (
-        <section className="stats" aria-label="Key metrics">
-          <div className="wrap">
-            {metrics.map((metric) => (
-              <div key={metric.value + metric.label} className="stat">
-                <b>{metric.value}</b>
-                <span>{metric.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      {metrics.length > 0 ? <MetricBlocks metrics={metrics} /> : null}
 
       <div className="wrap">
-        <section className="moved" aria-label="How the work moved">
+        <section className="moved" aria-label="How the work moved" data-reveal>
           <p className="label">How it moved</p>
           {processSteps.map((step, index) => (
             <div key={step.label} className="step">
@@ -312,7 +302,7 @@ export default async function CasePage({ params }: Props) {
 
         <article className="article">
           <section>
-            <div className="col">
+              <div className="col" data-reveal>
               <h2>Context</h2>
               {showContext
                 ? paragraphs(study.context).map((paragraph) => (
@@ -339,12 +329,12 @@ export default async function CasePage({ params }: Props) {
           ))}
 
           {study.pullQuote ? (
-            <blockquote className="quote">
+            <blockquote className="quote" data-reveal>
               <p>{study.pullQuote}</p>
             </blockquote>
           ) : null}
 
-          <section className="col">
+          <section className="col" data-reveal>
             <h2>Approach</h2>
             <ol className="list">
               {study.approach.map((item) => (
@@ -370,13 +360,9 @@ export default async function CasePage({ params }: Props) {
             <CaseFigure key={art.src} art={art} layout="stack" />
           ))}
 
-          <section className="col">
+          <section className="col" data-reveal>
             <h2>Outcomes</h2>
-            <ul className="list ticks">
-              {study.outcomes.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <OutcomeList items={study.outcomes} />
           </section>
 
           {galleryArts.length > 0 ? (
@@ -395,7 +381,7 @@ export default async function CasePage({ params }: Props) {
             </>
           ) : null}
 
-          <section className="col">
+          <section className="col" data-reveal>
             <h2>Reflection</h2>
             {paragraphs(study.reflection).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

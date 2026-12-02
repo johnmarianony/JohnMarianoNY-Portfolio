@@ -16,7 +16,7 @@ export function CaseCard({
   lead?: boolean;
 }) {
   return (
-    <Link href={`/work/${study.slug}`} className={lead ? "card lead" : "card"}>
+    <Link href={`/work/${study.slug}`} className={lead ? "card lead" : "card"} data-reveal>
       <div className="img">
         {study.thumb ? (
           <Image
