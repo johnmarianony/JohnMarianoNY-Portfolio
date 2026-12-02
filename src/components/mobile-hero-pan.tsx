@@ -9,6 +9,15 @@ const STOPS = [
   { t: 1, x: 0, y: 100 },
 ] as const;
 
+const OPACITY_START = 0.65;
+const OPACITY_END = 0.25;
+
+function opacityAt(progress: number) {
+  const t = Math.min(1, Math.max(0, progress));
+  const value = OPACITY_START + (OPACITY_END - OPACITY_START) * t;
+  return Math.min(OPACITY_START, Math.max(OPACITY_END, value)).toFixed(3);
+}
+
 function positionAt(progress: number) {
   const clamped = Math.min(1, Math.max(0, progress));
   let index = 1;
@@ -41,7 +50,7 @@ export function MobileHeroPan() {
       if (!mobile.matches || reduce.matches) {
         map.style.setProperty("--li-pos", "99% 0%");
         map.style.setProperty("--li-y", "0px");
-        map.style.setProperty("--li-fade", "1");
+        map.style.setProperty("--li-opacity", "0.65");
         if (header) header.classList.toggle("is-solid", mobile.matches && hero.getBoundingClientRect().bottom <= 72);
         return;
       }
@@ -51,11 +60,9 @@ export function MobileHeroPan() {
       const progress = Math.min(scrolled / range, 1);
       const maxShift = Math.max(hero.offsetHeight - map.offsetHeight, 0);
       const shift = Math.min(scrolled * 0.9, maxShift);
-      const leave = window.innerHeight * 0.45;
-      const fade = rect.bottom < leave ? Math.max(rect.bottom / leave, 0) : 1;
       map.style.setProperty("--li-pos", positionAt(progress));
       map.style.setProperty("--li-y", `${shift.toFixed(1)}px`);
-      map.style.setProperty("--li-fade", fade.toFixed(3));
+      map.style.setProperty("--li-opacity", opacityAt(progress));
       if (header) header.classList.toggle("is-solid", rect.bottom <= 72);
     };
 
