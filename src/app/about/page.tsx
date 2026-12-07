@@ -62,9 +62,11 @@ export default function AboutPage() {
           </p>
           <p>
             From March 2019 to January 2022 I was the first HCI design lead for
-            Simcenter STAR-CCM+. I stood up a design practice I later ran as
-            acting manager, facilitated a three-day discovery workshop that set
-            our three-year approach, mapped the first A to Z workflow, and helped
+            Simcenter STAR-CCM+. I stood up the design practice, then served as
+            acting manager of the HCI design team for 18+ months during my
+            manager’s leave of absence, reporting to senior management and the
+            director. I facilitated a three-day discovery workshop that set our
+            three-year approach, mapped the first A to Z workflow, and helped
             shape the cloud pay-as-you-go path.
           </p>
           <p>

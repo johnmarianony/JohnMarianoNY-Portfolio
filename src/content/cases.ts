@@ -669,7 +669,7 @@ export const cases: CaseStudy[] = [
     title: "Building a Design Practice: Siemens STAR-CCM+",
     client: "Siemens",
     sector: "Enterprise engineering software",
-    role: "First HCI design lead for STAR-CCM+, then acting manager of the department for 18+ months. I reported directly to senior management and the director. I led a small HCI team, kept the research moving, and I was promoted in 2020.",
+    role: "First HCI design lead for STAR-CCM+, then acting manager of the HCI design team for 18+ months, reporting to senior management and the director. I led a small HCI team, kept the research moving, and I was promoted in 2020.",
     dates: "March 2019 to January 2022",
     featured: true,
     order: 4,
