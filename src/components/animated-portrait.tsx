@@ -31,7 +31,7 @@ const FS = `#version 300 es
   uniform vec4 uBox[6]; uniform vec3 uBoat[6];
   uniform vec2 uFing[5]; uniform float uPress[5];
   uniform vec3 uShoeF, uShoeB;
-  uniform float uSqF, uSqB;
+  uniform float uSqF, uSqB, uPremul;
   out vec4 o;
   const vec2 S = vec2(${W}.,${H}.);
   const float TAU = 6.2831853;
@@ -59,32 +59,37 @@ const FS = `#version 300 es
     vec4 w1 = wt(0,p), w2 = wt(1,p); float wWater = wt(2,p).r;
     float wF = w1.r, wB = w1.g, wS = w1.b, wGlow = w2.b, bA = w2.r;
     float t = uT * TAU;
-    vec2 off = vec2(0.);
-    if (wF > 0.) off += wF * rotOff(p, uShoeF.xy, uShoeF.z, uSqF, normalize(vec2(160.,-335.)));
-    if (wB > 0.) off += wB * rotOff(p, uShoeB.xy, uShoeB.z, uSqB, normalize(vec2(50.,-365.)));
+    // Shoe offset and background offset stay separate. A sneaker tap must not
+    // force the rest of the crop to draw as an opaque rectangle.
+    vec2 shoeOff = vec2(0.);
+    vec2 bgOff = vec2(0.);
+    if (wF > 0.) shoeOff += wF * rotOff(p, uShoeF.xy, uShoeF.z, uSqF, normalize(vec2(160.,-335.)));
+    if (wB > 0.) shoeOff += wB * rotOff(p, uShoeB.xy, uShoeB.z, uSqB, normalize(vec2(50.,-365.)));
     float bsum = 0.;
     if (bA > 0.) for (int i=0;i<6;i++){
       float bw = boxW(p, uBox[i]); if (bw <= 0.) continue; bsum += bw;
       float ph = uBoat[i].z;
-      float ang = 0.016*sin(t*2. + ph);
+      // Hero card is ~320–380px wide, about a third of the 1152 source.
+      float ang = 0.055*sin(t*2. + ph);
       vec2 o2 = rotOff(p, uBoat[i].xy, ang, 0., vec2(0.,1.));
-      o2.y += 1.6*sin(t*2. + ph + 1.3);
-      off += bA * bw * o2;
+      o2.y += 14.*sin(t*2. + ph + 1.3);
+      bgOff += bA * bw * o2;
     }
     if (wS > 0.){
-      float dx = 3.2*sin(TAU*p.x/420. - t + 0.9*sin(p.y/41. + t)) + 1.4*sin(TAU*p.x/170. - 2.*t + p.y/23.);
-      float dy = 0.9*sin(TAU*p.x/300. - t + p.y/30.);
-      off += wS * vec2(dx, dy);
+      float dx = 16.*sin(TAU*p.x/420. - t + 0.9*sin(p.y/41. + t)) + 6.*sin(TAU*p.x/170. - 2.*t + p.y/23.);
+      float dy = 4.5*sin(TAU*p.x/300. - t + p.y/30.);
+      bgOff += wS * vec2(dx, dy);
     }
     if (wWater > 0.){
-      float dx = 1.5*sin(p.y*0.95 + 3.*t + 2.2*sin(p.x*0.021 - 2.*t)) + 0.7*sin(p.y*0.37 - 5.*t + p.x*0.05);
-      float dy = 0.5*sin(p.x*0.06 + 4.*t + p.y*0.4);
-      off += wWater * vec2(dx, dy);
+      float dx = 12.*sin(p.y*0.28 + 3.*t + 2.2*sin(p.x*0.021 - 2.*t)) + 5.*sin(p.y*0.12 - 5.*t + p.x*0.016);
+      float dy = 3.5*sin(p.x*0.02 + 4.*t + p.y*0.12);
+      bgOff += wWater * vec2(dx, dy);
     }
     for (int i=0;i<5;i++){
       vec2 d = p - uFing[i]; float r2 = dot(d,d);
-      if (r2 < 3000.) off.y -= uPress[i] * 2.4 * exp(-r2/(2.*15.*15.)) * smoothstep(3000.,1500.,r2);
+      if (r2 < 3000.) bgOff.y -= uPress[i] * 2.4 * exp(-r2/(2.*15.*15.)) * smoothstep(3000.,1500.,r2);
     }
+    vec2 off = shoeOff + bgOff;
     bool shoesMoving = inCrop(p) && (uShoeF.z != 0. || uShoeB.z != 0.);
     if (dot(off,off) < 1e-8 && wGlow <= 0. && wWater <= 0. && !shoesMoving) { o = vec4(0.); return; }
     vec2 s = p + off;
@@ -92,24 +97,30 @@ const FS = `#version 300 es
     float alpha = 1.;
     if (shoesMoving){
       vec3 col0 = col;
-      bool other = dot(off,off) >= 1e-8 || wGlow > 0. || wWater > 0.;
-      float k = clamp(max(abs(uShoeF.z), abs(uShoeB.z)) / 0.004, 0., 1.);
-      col = mix(col, bgFull(s), shoeM(s).b);
+      bool other = dot(bgOff, bgOff) >= 1e-8 || wGlow > 0. || wWater > 0.;
+      // Follow the tap itself. The old threshold (0.004 rad) jumped to
+      // fully on within a single frame, and that fade covered the whole crop.
+      float k = clamp(max(abs(uShoeF.z) / 0.036, abs(uShoeB.z) / 0.026), 0., 1.);
+      float hole = shoeM(s).b;
+      col = mix(col, bgFull(s), hole);
       vec2 qB = p + rotOff(p, uShoeB.xy, uShoeB.z, uSqB, normalize(vec2(50.,-365.)));
       vec4 mB = shoeM(qB);
       if (mB.g > 0.) col = mix(col, mix(orig(qB), backExt(qB), mB.r), mB.g);
       vec2 qF = p + rotOff(p, uShoeF.xy, uShoeF.z, uSqF, normalize(vec2(160.,-335.)));
       float aF = shoeM(qF).r;
       if (aF > 0.) col = mix(col, orig(qF), aF);
-      if (other) col = mix(col0, col, k); else alpha = k;
+      // Only the sneaker silhouette may replace the still. The rest of the
+      // crop stays transparent so a missed or partial frame cannot flash a rectangle.
+      float gate = smoothstep(0.02, 0.2, max(hole, max(mB.g, aF)));
+      if (other) col = mix(col0, col, k * gate); else alpha = k * gate;
     }
     if (wWater > 0.){
       float l = dot(col, vec3(.299,.587,.114));
-      float n = sin(p.x*0.31 + 6.*t) * sin(p.y*1.7 - 4.*t + p.x*0.07);
-      col += wWater * smoothstep(.55,.85,l) * smoothstep(.55,1.,n) * vec3(.22,.17,.10);
+      float n = sin(p.x*0.075 + 6.*t) * sin(p.y*0.22 - 4.*t + p.x*0.02);
+      col += wWater * smoothstep(.45,.80,l) * smoothstep(.35,.95,n) * vec3(.38,.30,.16);
     }
-    if (wGlow > 0.) col *= 1. + wGlow * (0.045 + 0.045*sin(t)) * vec3(1.,.85,.6);
-    o = vec4(col, alpha);
+    if (wGlow > 0.) col *= 1. + wGlow * (0.10 + 0.10*sin(t)) * vec3(1.,.85,.6);
+    o = uPremul > 0.5 ? vec4(col * alpha, alpha) : vec4(col, alpha);
   }`;
 
 export function AnimatedPortrait() {
@@ -128,7 +139,11 @@ export function AnimatedPortrait() {
     let visible = false;
     let alive = true;
     let started = false;
+    let ready = false;
     let startLoop = () => {};
+    let resizeObserver: ResizeObserver | null = null;
+
+    const hide = () => root.classList.remove("is-live");
 
     const stopLoop = () => {
       running = false;
@@ -136,18 +151,34 @@ export function AnimatedPortrait() {
     };
 
     const loseContext = () => {
+      ready = false;
       const context = gl;
       gl = null;
       context?.getExtension("WEBGL_lose_context")?.loseContext();
-      root.classList.remove("is-live");
+      hide();
     };
+
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      ready = false;
+      started = false;
+      stopLoop();
+      gl = null;
+      hide();
+    };
+    const onRestored = () => {
+      if (alive && visible && !reduceMq.matches) begin();
+    };
+    canvas.addEventListener("webglcontextlost", onLost);
+    canvas.addEventListener("webglcontextrestored", onRestored);
 
     const begin = () => {
       if (!alive || started || reduceMq.matches) return;
       const context = canvas.getContext("webgl2", {
+        alpha: true,
         antialias: false,
-        premultipliedAlpha: false,
-        preserveDrawingBuffer: false,
+        premultipliedAlpha: true,
+        preserveDrawingBuffer: true,
       });
       if (!context) return;
       gl = context;
@@ -265,17 +296,18 @@ export function AnimatedPortrait() {
       };
 
       const start = () => {
-        if (!running && alive && !reduceMq.matches) {
-          running = true;
-          raf = requestAnimationFrame(frame);
-        }
+        if (!ready || running || !alive || reduceMq.matches) return;
+        running = true;
+        draw(((performance.now() - t0) / 1000) % LOOP);
+        raf = requestAnimationFrame(frame);
       };
 
       let t0 = performance.now();
       const draw = (time: number) => {
-        if (!alive || gl !== context) return;
+        if (!alive || gl !== context || !ready) return;
         const front = tap(time, 0, 1);
         const back = tap(time, BEAT * 0.5, 2);
+        context.viewport(0, 0, W, H);
         context.uniform1f(U("uT"), time / LOOP);
         context.uniform3f(U("uShoeF"), 900, 825, 0.036 * front);
         context.uniform3f(U("uShoeB"), 915, 600, 0.026 * back);
@@ -283,17 +315,29 @@ export function AnimatedPortrait() {
         context.uniform1f(U("uSqB"), 0.02 * back);
         context.uniform1fv(U("uPress"), fingerPress(time));
         context.drawArrays(context.TRIANGLES, 0, 3);
-        if (!root.classList.contains("is-live")) root.classList.add("is-live");
+        root.classList.add("is-live");
       };
 
       const frame = (now: number) => {
+        if (!alive || gl !== context || !ready) {
+          running = false;
+          return;
+        }
         draw(((now - t0) / 1000) % LOOP);
-        if (alive && visible && !document.hidden && !reduceMq.matches) {
+        if (alive && visible && !document.hidden && !reduceMq.matches && ready) {
           raf = requestAnimationFrame(frame);
         } else {
           running = false;
         }
       };
+
+      const onResize = () => {
+        if (!ready || gl !== context) return;
+        draw(((performance.now() - t0) / 1000) % LOOP);
+      };
+      resizeObserver?.disconnect();
+      resizeObserver = new ResizeObserver(onResize);
+      resizeObserver.observe(canvas);
 
       Promise.all([
         load("/portrait/still.jpg"),
@@ -328,7 +372,11 @@ export function AnimatedPortrait() {
             U("uFing"),
             FINGERS.flat(),
           );
+          const premul = context.getContextAttributes()?.premultipliedAlpha !== false;
+          context.uniform1f(U("uPremul"), premul ? 1 : 0);
           context.viewport(0, 0, W, H);
+          context.clearColor(0, 0, 0, 0);
+          ready = true;
           t0 = performance.now();
           if (visible && !document.hidden) start();
         })
@@ -374,8 +422,12 @@ export function AnimatedPortrait() {
 
     return () => {
       alive = false;
+      ready = false;
       reduceMq.removeEventListener("change", onReduce);
       document.removeEventListener("visibilitychange", onHide);
+      canvas.removeEventListener("webglcontextlost", onLost);
+      canvas.removeEventListener("webglcontextrestored", onRestored);
+      resizeObserver?.disconnect();
       observer.disconnect();
       stopLoop();
       loseContext();
