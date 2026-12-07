@@ -526,11 +526,11 @@ main:focus {
 
 .portrait canvas {
   opacity: 0;
-  transition: opacity 0.4s ease;
 }
 
 .portrait.is-live canvas {
   opacity: 1;
+  transition: opacity 0.35s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
