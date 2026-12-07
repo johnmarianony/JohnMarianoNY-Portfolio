@@ -9,8 +9,6 @@ export const site = {
     "I bring clarity to complexity on federal platforms, under constraint, clearance, and delivery pressure.",
   /** Approved home eyebrow, from the About page role, not a new engagement. */
   eyebrow: "Platform Experience Strategist · Accenture Federal",
-  leadLine:
-    "Acting HCI manager at Siemens STAR-CCM+ for 18+ months, reporting to senior management and the director.",
   support: "Wall Street to Washington. Platform experience strategy.",
   email: "john.mariano.ny@gmail.com",
   social: {

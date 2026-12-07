@@ -46,7 +46,6 @@ export function Hero() {
               <Headline text={site.headline} />
             </h1>
             <p className="pos">{site.positioning}</p>
-            <p className="lead-line">{site.leadLine}</p>
             <div className="btns">
               <Link href={site.cta.primary.href} className="btn primary">
                 {site.cta.primary.label}

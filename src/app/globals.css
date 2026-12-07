@@ -448,25 +448,6 @@ main:focus {
   max-width: 700px;
 }
 
-.hero .lead-line {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  margin-top: 22px;
-  font-size: 17px;
-  color: var(--color-text);
-  max-width: 700px;
-}
-
-.hero .lead-line:before {
-  content: "";
-  flex: none;
-  width: 28px;
-  height: 1px;
-  background: var(--color-accent);
-  transform: translateY(-5px);
-}
-
 .hero .btns {
   display: flex;
   gap: 16px;
@@ -2206,8 +2187,7 @@ main:focus {
   .hdr--home .mark,
   .hero .label,
   .hero h1,
-  .hero .pos,
-  .hero .lead-line {
+  .hero .pos {
     text-shadow:
       0 1px 14px rgba(15, 18, 17, 0.9),
       0 0 3px rgba(15, 18, 17, 0.85);
