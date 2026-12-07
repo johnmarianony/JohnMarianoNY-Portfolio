@@ -2365,9 +2365,13 @@ main:focus {
 }
 
 .process-loop {
-  margin-top: 28px;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 36px;
   border: 1px solid var(--color-rule);
-  background: #000;
+  background: #0f1211;
   overflow: hidden;
 }
 
@@ -2375,7 +2379,8 @@ main:focus {
 .process-loop__poster {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 .process-loop__poster {
