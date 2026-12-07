@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { AnimatedPortrait } from "@/components/animated-portrait";
 import { MobileHeroPan } from "@/components/mobile-hero-pan";
 import { site } from "@/content/site";
 
@@ -57,15 +57,7 @@ export function Hero() {
           </div>
           <figure className="post">
             <div className="frame">
-              <Image
-                src="/images/hero/john-hero-sketch.webp"
-                alt="Hand-drawn ink sketch of John Mariano at his desk"
-                width={1080}
-                height={1440}
-                sizes="(max-width: 800px) 380px, 380px"
-                style={{ objectFit: "cover", objectPosition: "center" }}
-                preload
-              />
+              <AnimatedPortrait />
             </div>
             <figcaption>{site.support}</figcaption>
           </figure>
