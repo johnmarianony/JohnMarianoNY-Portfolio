@@ -1099,6 +1099,7 @@ main:focus {
 
 .stat,
 .stat-block {
+  min-width: 0;
   padding: 44px 28px 40px;
   border-left: 1px solid var(--color-rule);
 }
@@ -1949,7 +1950,8 @@ main:focus {
 
   .stat b,
   .stat-block__value {
-    font-size: var(--text-numeral-m);
+    font-size: clamp(28px, 8.2vw, var(--text-numeral-m));
+    overflow-wrap: anywhere;
   }
 
   .article {

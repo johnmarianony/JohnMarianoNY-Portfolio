@@ -45,10 +45,10 @@ export function ProcessLoop({ slug }: { slug: string }) {
         preload="none"
         poster={`${base}-640.jpg`}
       >
-        <source media="(min-width: 768px)" src={`${base}-1280.webm`} type="video/webm" />
         <source media="(min-width: 768px)" src={`${base}-1280.mp4`} type="video/mp4" />
-        <source src={`${base}-640.webm`} type="video/webm" />
+        <source media="(min-width: 768px)" src={`${base}-1280.webm`} type="video/webm" />
         <source src={`${base}-640.mp4`} type="video/mp4" />
+        <source src={`${base}-640.webm`} type="video/webm" />
       </video>
       <img
         className="process-loop__poster"
