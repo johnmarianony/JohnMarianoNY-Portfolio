@@ -41,29 +41,69 @@ export function formatCount(lead: NumericLead, progress: number): string {
   return lead.commas ? rounded.toLocaleString("en-US") : String(rounded);
 }
 
-export const COUNT_MS = 2200;
-
 export function easeOutCubic(t: number) {
   return 1 - (1 - t) ** 3;
 }
 
-export function animateCount(
-  nodes: { el: HTMLElement; lead: NumericLead }[],
-  duration = COUNT_MS,
-) {
+/**
+ * 0 when the element's top meets the bottom of the viewport.
+ * 1 when the element's center reaches the vertical middle.
+ * Clamped, so it holds at the ends and never overshoots.
+ */
+export function scrollCountProgress(rect: DOMRect, viewportHeight: number) {
+  const height = rect.height;
+  const center = rect.top + height / 2;
+  const start = viewportHeight + height / 2;
+  const end = viewportHeight * 0.5;
+  const span = start - end;
+  if (span <= 0) return 1;
+  const raw = (start - center) / span;
+  return easeOutCubic(Math.min(1, Math.max(0, raw)));
+}
+
+export type CountNode = {
+  el: HTMLElement;
+  lead: NumericLead;
+  track?: HTMLElement;
+  onProgress?: (eased: number) => void;
+};
+
+/** Scroll-linked counts. rAF-throttled so iOS Safari does not drop frames. */
+export function bindScrollCounts(nodes: CountNode[]) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
-  for (const { el, lead } of nodes) {
-    el.textContent = formatCount(lead, 0);
-  }
-  const started = performance.now();
-  const step = (now: number) => {
-    const t = Math.min(1, (now - started) / duration);
-    const eased = easeOutCubic(t);
-    for (const { el, lead } of nodes) {
-      el.textContent = formatCount(lead, eased);
+
+  const paint = () => {
+    frame = 0;
+    const viewport = window.visualViewport?.height ?? window.innerHeight;
+    const finalOnly = reduce.matches;
+    for (const node of nodes) {
+      const eased = finalOnly
+        ? 1
+        : scrollCountProgress((node.track ?? node.el).getBoundingClientRect(), viewport);
+      node.el.textContent = formatCount(node.lead, eased);
+      node.onProgress?.(eased);
     }
-    if (t < 1) frame = requestAnimationFrame(step);
   };
-  frame = requestAnimationFrame(step);
-  return () => cancelAnimationFrame(frame);
+
+  const request = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(paint);
+  };
+
+  paint();
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  window.visualViewport?.addEventListener("scroll", request, { passive: true });
+  window.visualViewport?.addEventListener("resize", request);
+  reduce.addEventListener("change", request);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("scroll", request);
+    window.removeEventListener("resize", request);
+    window.visualViewport?.removeEventListener("scroll", request);
+    window.visualViewport?.removeEventListener("resize", request);
+    reduce.removeEventListener("change", request);
+  };
 }

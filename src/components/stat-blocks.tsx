@@ -2,9 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { CaseStat } from "@/content/cases";
-import { animateCount, easeOutCubic, splitLeadingNumber, COUNT_MS } from "@/lib/count-up";
-
-const THRESHOLD = 0.35;
+import { bindScrollCounts, splitLeadingNumber } from "@/lib/count-up";
 
 function isWordSuffix(suffix: string | undefined) {
   return Boolean(suffix && /^\s*[A-Za-z]/.test(suffix));
@@ -17,57 +15,33 @@ function visibleValue(stat: CaseStat) {
 export function StatBlocks({ stats }: { stats: CaseStat[] }) {
   const rootRef = useRef<HTMLElement>(null);
   const valueRefs = useRef<(HTMLElement | null)[]>([]);
+  const trackRefs = useRef<(HTMLElement | null)[]>([]);
   const barRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     const nodes = stats.flatMap((stat, index) => {
       const source = stat.display ?? String(stat.value);
       const lead = splitLeadingNumber(source);
       const el = valueRefs.current[index];
-      return lead && el ? [{ el, lead }] : [];
+      const progress = stat.progress;
+      if (!lead || !el) return [];
+      return [
+        {
+          el,
+          lead,
+          track: trackRefs.current[index] ?? el,
+          onProgress:
+            typeof progress === "number"
+              ? (eased: number) => {
+                  const bar = barRefs.current[index];
+                  if (bar) bar.style.width = `${progress * eased * 100}%`;
+                }
+              : undefined,
+        },
+      ];
     });
-
-    let cancelCount = () => {};
-    let frame = 0;
-    let played = false;
-
-    const paintBars = (eased: number) => {
-      stats.forEach((stat, index) => {
-        const bar = barRefs.current[index];
-        if (bar && typeof stat.progress === "number") {
-          bar.style.width = `${stat.progress * eased * 100}%`;
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (played || !entries.some((entry) => entry.isIntersecting)) return;
-        played = true;
-        observer.disconnect();
-        cancelCount = animateCount(nodes);
-        paintBars(0);
-        const started = performance.now();
-        const step = (now: number) => {
-          const t = Math.min(1, (now - started) / COUNT_MS);
-          paintBars(easeOutCubic(t));
-          if (t < 1) frame = requestAnimationFrame(step);
-        };
-        frame = requestAnimationFrame(step);
-      },
-      { threshold: THRESHOLD },
-    );
-
-    observer.observe(root);
-    return () => {
-      observer.disconnect();
-      cancelCount();
-      cancelAnimationFrame(frame);
-    };
+    if (nodes.length === 0) return;
+    return bindScrollCounts(nodes);
   }, [stats]);
 
   return (
@@ -78,7 +52,13 @@ export function StatBlocks({ stats }: { stats: CaseStat[] }) {
           const full = visibleValue(stat);
           const lead = splitLeadingNumber(stat.display ?? String(stat.value));
           return (
-            <div key={`${stat.label}-${index}`} className="stat">
+            <div
+              key={`${stat.label}-${index}`}
+              className="stat"
+              ref={(node) => {
+                trackRefs.current[index] = node;
+              }}
+            >
               <b>
                 {lead ? (
                   <>
