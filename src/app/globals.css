@@ -1822,6 +1822,10 @@ main:focus {
     grid-template-columns: 1fr 1fr;
   }
 
+  .band .wrap {
+    column-gap: 28px;
+  }
+
   .proof,
   .proof + .proof {
     padding: 32px 0;
