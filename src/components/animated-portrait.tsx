@@ -86,8 +86,11 @@ const FS = `#version 300 es
       bgOff += wWater * vec2(dx, dy);
     }
     for (int i=0;i<5;i++){
-      vec2 d = p - uFing[i]; float r2 = dot(d,d);
-      if (r2 < 3000.) bgOff.y -= uPress[i] * 2.4 * exp(-r2/(2.*15.*15.)) * smoothstep(3000.,1500.,r2);
+      vec2 d = p - uFing[i];
+      float r = length(d);
+      // Whole fingertip travels, then eases out so neighboring fingers stay put.
+      float g = 1. - smoothstep(12., 36., r);
+      bgOff.y -= uPress[i] * 28. * g;
     }
     vec2 off = shoeOff + bgOff;
     bool shoesMoving = inCrop(p) && (uShoeF.z != 0. || uShoeB.z != 0.);
@@ -271,26 +274,83 @@ export function AnimatedPortrait() {
         const tt = (((time - offset) % span) + span) % span;
         return tapCurve(tt);
       };
-      const strokes: Array<[number, number]> = [];
-      let seed = 7;
-      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      for (let tt = 0.1; tt < LOOP - 0.25; ) {
-        const burst = rnd() < 0.18;
-        tt += burst ? 0.45 + rnd() * 0.35 : 0.11 + rnd() * 0.09;
-        if (tt < LOOP - 0.25) strokes.push([tt, Math.floor(rnd() * 5)]);
-      }
+      // Busy, uneven typing for the whole loop. One press is in motion
+      // across the restart, so the seam continues that key instead of doubling it.
+      const strokes: Array<[number, number]> = [
+        [0.05, 0],
+        [0.16, 4],
+        [0.3, 1],
+        [0.4, 0],
+        [0.55, 2],
+        [0.64, 4],
+        [0.77, 0],
+        [0.93, 1],
+        [1.05, 0],
+        [1.15, 2],
+        [1.29, 4],
+        [1.4, 0],
+        [1.54, 1],
+        [1.64, 4],
+        [1.79, 0],
+        [1.88, 2],
+        [2.01, 1],
+        [2.17, 0],
+        [2.29, 4],
+        [2.39, 2],
+        [2.53, 0],
+        [2.75, 1],
+        [2.86, 4],
+        [3.0, 0],
+        [3.11, 2],
+        [3.27, 1],
+        [3.37, 0],
+        [3.51, 4],
+        [3.68, 0],
+        [3.81, 1],
+        [3.92, 2],
+        [4.07, 0],
+        [4.19, 4],
+        [4.34, 1],
+        [4.45, 0],
+        [4.61, 2],
+        [4.71, 4],
+        [4.85, 0],
+        [5.02, 1],
+        [5.15, 2],
+        [5.26, 0],
+        [5.41, 2],
+        [5.63, 1],
+        [5.75, 0],
+        [5.9, 4],
+        [6.01, 2],
+        [6.17, 0],
+        [6.27, 1],
+        [6.41, 0],
+        [6.58, 4],
+        [6.71, 1],
+        [6.82, 0],
+        [6.97, 2],
+        [7.09, 4],
+        [7.24, 0],
+        [7.35, 1],
+        [7.51, 2],
+        [7.61, 0],
+        [7.75, 4],
+        [7.92, 1],
+      ];
+      const DOWN = 0.03;
+      const UP = 0.06;
+      const ease = (u: number) => u * u * (3 - 2 * u);
       const press = new Float32Array(5);
       const fingerPress = (time: number) => {
         press.fill(0);
         for (const [st, finger] of strokes) {
           let delta = time - st;
-          if (delta < -LOOP / 2) delta += LOOP;
-          if (delta >= 0 && delta < 0.16) {
-            press[finger] = Math.max(
-              press[finger],
-              delta < 0.04 ? delta / 0.04 : 1 - (delta - 0.04) / 0.12,
-            );
-          }
+          if (delta < 0) delta += LOOP;
+          if (delta >= DOWN + UP) continue;
+          const amount =
+            delta < DOWN ? ease(delta / DOWN) : 1 - ease((delta - DOWN) / UP);
+          press[finger] = Math.max(press[finger], amount);
         }
         return press;
       };
