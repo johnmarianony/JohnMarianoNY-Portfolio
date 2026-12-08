@@ -59,6 +59,7 @@ const FS = `#version 300 es
     vec4 w1 = wt(0,p), w2 = wt(1,p); float wWater = wt(2,p).r;
     float wF = w1.r, wB = w1.g, wS = w1.b, wGlow = w2.b, bA = w2.r;
     float t = uT * TAU;
+    float tapLift = 0.;
     // Shoe offset and background offset stay separate. A sneaker tap must not
     // force the rest of the crop to draw as an opaque rectangle.
     vec2 shoeOff = vec2(0.);
@@ -86,8 +87,13 @@ const FS = `#version 300 es
       bgOff += wWater * vec2(dx, dy);
     }
     for (int i=0;i<5;i++){
-      vec2 d = p - uFing[i]; float r2 = dot(d,d);
-      if (r2 < 3000.) bgOff.y -= uPress[i] * 2.4 * exp(-r2/(2.*15.*15.)) * smoothstep(3000.,1500.,r2);
+      vec2 d = p - uFing[i];
+      float r = length(d);
+      // Whole fingertip travels, then eases out so neighboring fingers stay put.
+      float g = 1. - smoothstep(12., 36., r);
+      bgOff.y -= uPress[i] * 28. * g;
+      // Soft key contact. Dark keys take the lift; bright skin barely changes.
+      tapLift += uPress[i] * exp(-dot(d, d) / 200.) * 0.045;
     }
     vec2 off = shoeOff + bgOff;
     bool shoesMoving = inCrop(p) && (uShoeF.z != 0. || uShoeB.z != 0.);
@@ -120,6 +126,8 @@ const FS = `#version 300 es
       col += wWater * smoothstep(.45,.80,l) * smoothstep(.35,.95,n) * vec3(.38,.30,.16);
     }
     if (wGlow > 0.) col *= 1. + wGlow * (0.10 + 0.10*sin(t)) * vec3(1.,.85,.6);
+    float lum = dot(col, vec3(.299, .587, .114));
+    col += tapLift * (1. - lum) * vec3(1., .92, .82);
     o = uPremul > 0.5 ? vec4(col * alpha, alpha) : vec4(col, alpha);
   }`;
 
@@ -271,26 +279,26 @@ export function AnimatedPortrait() {
         const tt = (((time - offset) % span) + span) % span;
         return tapCurve(tt);
       };
-      const strokes: Array<[number, number]> = [];
-      let seed = 7;
-      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      for (let tt = 0.1; tt < LOOP - 0.25; ) {
-        const burst = rnd() < 0.18;
-        tt += burst ? 0.45 + rnd() * 0.35 : 0.11 + rnd() * 0.09;
-        if (tt < LOOP - 0.25) strokes.push([tt, Math.floor(rnd() * 5)]);
-      }
+      // Three separated keystrokes, then a rest. Each one is finished
+      // well before the loop restarts, so the seam stays at rest.
+      const strokes: Array<[number, number]> = [
+        [1.15, 0],
+        [2.2, 1],
+        [3.25, 4],
+      ];
+      const DOWN = 0.18;
+      const UP = 0.36;
+      const ease = (u: number) => u * u * (3 - 2 * u);
       const press = new Float32Array(5);
       const fingerPress = (time: number) => {
         press.fill(0);
         for (const [st, finger] of strokes) {
           let delta = time - st;
           if (delta < -LOOP / 2) delta += LOOP;
-          if (delta >= 0 && delta < 0.16) {
-            press[finger] = Math.max(
-              press[finger],
-              delta < 0.04 ? delta / 0.04 : 1 - (delta - 0.04) / 0.12,
-            );
-          }
+          if (delta < 0 || delta >= DOWN + UP) continue;
+          const amount =
+            delta < DOWN ? ease(delta / DOWN) : 1 - ease((delta - DOWN) / UP);
+          press[finger] = Math.max(press[finger], amount);
         }
         return press;
       };
