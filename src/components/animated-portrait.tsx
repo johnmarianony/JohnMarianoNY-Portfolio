@@ -59,7 +59,6 @@ const FS = `#version 300 es
     vec4 w1 = wt(0,p), w2 = wt(1,p); float wWater = wt(2,p).r;
     float wF = w1.r, wB = w1.g, wS = w1.b, wGlow = w2.b, bA = w2.r;
     float t = uT * TAU;
-    float tapLift = 0.;
     // Shoe offset and background offset stay separate. A sneaker tap must not
     // force the rest of the crop to draw as an opaque rectangle.
     vec2 shoeOff = vec2(0.);
@@ -92,8 +91,6 @@ const FS = `#version 300 es
       // Whole fingertip travels, then eases out so neighboring fingers stay put.
       float g = 1. - smoothstep(12., 36., r);
       bgOff.y -= uPress[i] * 28. * g;
-      // Soft key contact. Dark keys take the lift; bright skin barely changes.
-      tapLift += uPress[i] * exp(-dot(d, d) / 200.) * 0.016;
     }
     vec2 off = shoeOff + bgOff;
     bool shoesMoving = inCrop(p) && (uShoeF.z != 0. || uShoeB.z != 0.);
@@ -126,8 +123,6 @@ const FS = `#version 300 es
       col += wWater * smoothstep(.45,.80,l) * smoothstep(.35,.95,n) * vec3(.38,.30,.16);
     }
     if (wGlow > 0.) col *= 1. + wGlow * (0.10 + 0.10*sin(t)) * vec3(1.,.85,.6);
-    float lum = dot(col, vec3(.299, .587, .114));
-    col += tapLift * (1. - lum) * vec3(1., .92, .82);
     o = uPremul > 0.5 ? vec4(col * alpha, alpha) : vec4(col, alpha);
   }`;
 
@@ -279,12 +274,39 @@ export function AnimatedPortrait() {
         const tt = (((time - offset) % span) + span) % span;
         return tapCurve(tt);
       };
-      // Three separated keystrokes, then a rest. Each one is finished
-      // well before the loop restarts, so the seam stays at rest.
+      // Busy, uneven typing for the whole loop. One press is in motion
+      // across the restart, so the seam continues that key instead of doubling it.
       const strokes: Array<[number, number]> = [
-        [1.15, 0],
-        [1.5, 1],
-        [1.85, 4],
+        [0.16, 0],
+        [0.4, 4],
+        [0.68, 1],
+        [0.94, 0],
+        [1.25, 2],
+        [1.43, 4],
+        [1.69, 0],
+        [2.02, 1],
+        [2.25, 0],
+        [2.7, 2],
+        [2.95, 4],
+        [3.14, 0],
+        [3.44, 1],
+        [3.67, 4],
+        [3.94, 0],
+        [4.14, 2],
+        [4.48, 1],
+        [4.7, 0],
+        [4.99, 4],
+        [5.17, 0],
+        [5.59, 2],
+        [5.85, 1],
+        [6.06, 0],
+        [6.38, 4],
+        [6.57, 1],
+        [6.85, 0],
+        [7.09, 2],
+        [7.44, 4],
+        [7.64, 0],
+        [7.94, 1],
       ];
       const DOWN = 0.06;
       const UP = 0.12;
@@ -294,8 +316,8 @@ export function AnimatedPortrait() {
         press.fill(0);
         for (const [st, finger] of strokes) {
           let delta = time - st;
-          if (delta < -LOOP / 2) delta += LOOP;
-          if (delta < 0 || delta >= DOWN + UP) continue;
+          if (delta < 0) delta += LOOP;
+          if (delta >= DOWN + UP) continue;
           const amount =
             delta < DOWN ? ease(delta / DOWN) : 1 - ease((delta - DOWN) / UP);
           press[finger] = Math.max(press[finger], amount);
