@@ -41,7 +41,7 @@ export function formatCount(lead: NumericLead, progress: number): string {
   return lead.commas ? rounded.toLocaleString("en-US") : String(rounded);
 }
 
-export const COUNT_MS = 1400;
+export const COUNT_MS = 2200;
 
 export function easeOutCubic(t: number) {
   return 1 - (1 - t) ** 3;

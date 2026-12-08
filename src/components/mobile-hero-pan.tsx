@@ -9,11 +9,17 @@ const STOPS = [
   { t: 1, x: 0, y: 100 },
 ] as const;
 
-const OPACITY_START = 0.65;
-const OPACITY_END = 0.25;
+const OPACITY_START = 0.82;
+const OPACITY_END = 0.4;
+const INTRO_MS = 2200;
+
+function easeOutCubic(progress: number) {
+  const t = Math.min(1, Math.max(0, progress));
+  return 1 - (1 - t) ** 3;
+}
 
 function opacityAt(progress: number) {
-  const t = Math.min(1, Math.max(0, progress));
+  const t = easeOutCubic(progress);
   const value = OPACITY_START + (OPACITY_END - OPACITY_START) * t;
   return Math.min(OPACITY_START, Math.max(OPACITY_END, value)).toFixed(3);
 }
@@ -25,7 +31,7 @@ function positionAt(progress: number) {
   const from = STOPS[index - 1];
   const to = STOPS[index];
   const span = to.t - from.t || 1;
-  const mix = (clamped - from.t) / span;
+  const mix = easeOutCubic((clamped - from.t) / span);
   const x = from.x + (to.x - from.x) * mix;
   const y = from.y + (to.y - from.y) * mix;
   return `${x.toFixed(2)}% ${y.toFixed(2)}%`;
@@ -42,6 +48,7 @@ export function MobileHeroPan() {
     if (!hero || !(hero instanceof HTMLElement)) return;
     const mobile = window.matchMedia(MOBILE);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const introAt = performance.now();
     let frame = 0;
 
     const apply = () => {
@@ -60,10 +67,19 @@ export function MobileHeroPan() {
       const progress = Math.min(scrolled / range, 1);
       const maxShift = Math.max(hero.offsetHeight - map.offsetHeight, 0);
       const shift = Math.min(scrolled * 0.9, maxShift);
-      map.style.setProperty("--li-pos", positionAt(progress));
-      map.style.setProperty("--li-y", `${shift.toFixed(1)}px`);
-      map.style.setProperty("--li-opacity", opacityAt(progress));
+      const intro = easeOutCubic(Math.min(1, (performance.now() - introAt) / INTRO_MS));
+      const resting = positionAt(progress).split(" ");
+      const restX = Number.parseFloat(resting[0]);
+      const restY = Number.parseFloat(resting[1]);
+      const x = 58 + (restX - 58) * intro;
+      const y = 22 + (restY - 22) * intro;
+      const restOpacity = Number.parseFloat(opacityAt(progress));
+      const opacity = 0.42 + (restOpacity - 0.42) * intro;
+      map.style.setProperty("--li-pos", `${x.toFixed(2)}% ${y.toFixed(2)}%`);
+      map.style.setProperty("--li-y", `${(shift * intro).toFixed(1)}px`);
+      map.style.setProperty("--li-opacity", opacity.toFixed(3));
       if (header) header.classList.toggle("is-solid", rect.bottom <= 72);
+      if (intro < 1) frame = requestAnimationFrame(apply);
     };
 
     const request = () => {

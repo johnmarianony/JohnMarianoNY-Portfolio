@@ -75,7 +75,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-fast: 160ms;
   --dur: 320ms;
-  --dur-countup: 1200ms;
+  --dur-countup: 2200ms;
 
   /* Aliases so existing inline styles keep resolving */
   --bg: var(--color-bg);
@@ -384,8 +384,42 @@ main:focus {
   object-fit: cover;
   object-position: 68% 46%;
   transform-origin: 72% 40%;
-  animation: hero-ken 30s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(100deg, #000 0 58%, transparent 100%);
+  mask-image: linear-gradient(100deg, #000 0 58%, transparent 100%);
+  -webkit-mask-size: 240% 100%;
+  mask-size: 240% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation:
+    hero-map-reveal 2.4s cubic-bezier(0.16, 1, 0.3, 1) both,
+    hero-map-drift 24s ease-in-out 2.4s infinite alternate;
   will-change: transform;
+}
+
+@keyframes hero-map-reveal {
+  from {
+    opacity: 0.46;
+    transform: scale(1.16) translate3d(2.4%, 1.2%, 0);
+    -webkit-mask-position: 78% 0;
+    mask-position: 78% 0;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04) translate3d(0, 0, 0);
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@keyframes hero-map-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.13) translate3d(-2.4%, -1.4%, 0);
+  }
 }
 
 @keyframes hero-ken {
@@ -420,19 +454,23 @@ main:focus {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 96px;
-  align-items: center;
-  padding-top: 112px;
-  padding-bottom: 104px;
+  align-items: end;
+  padding-top: 56px;
+  padding-bottom: 48px;
+}
+
+.hero .wrap > div:first-child {
+  padding-bottom: 78px;
 }
 
 .hero h1 {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 350;
-  font-size: var(--text-display-xl);
-  line-height: 1.06;
+  font-size: clamp(40px, 3.15vw, 52px);
+  line-height: 1.08;
   letter-spacing: -0.02em;
   font-optical-sizing: auto;
-  margin: 26px 0 32px;
+  margin: 12px 0 14px;
 }
 
 .hero h1 em {
@@ -451,7 +489,7 @@ main:focus {
 .hero .btns {
   display: flex;
   gap: 16px;
-  margin-top: 44px;
+  margin-top: 22px;
 }
 
 .post {
@@ -1627,8 +1665,27 @@ main:focus {
 @media (max-width: 800px) {
   .hero .wrap {
     display: block;
-    padding-top: 64px;
-    padding-bottom: 72px;
+    padding-top: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .hero .wrap > div:first-child {
+    padding-bottom: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 7.2vw, 34px);
+    line-height: 1.1;
+    margin: 8px 0 10px;
+  }
+
+  .hero .pos {
+    font-size: clamp(15px, 3.9vw, 17px);
+    line-height: 1.45;
+  }
+
+  .hero .btns {
+    margin-top: 16px;
   }
 
   .hero-bg img {
@@ -1735,13 +1792,13 @@ main:focus {
     display: block;
   }
 
-  .hero h1,
   .chead h1 {
     font-size: var(--text-display-xl-m);
   }
 
   .hero h1 {
-    margin: 18px 0 22px;
+    font-size: clamp(28px, 7.2vw, 34px);
+    margin: 8px 0 10px;
   }
 
   .hero .pos {
@@ -2238,6 +2295,8 @@ main:focus {
     animation: none;
     transform: none;
     will-change: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .hero .post,
