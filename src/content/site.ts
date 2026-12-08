@@ -17,7 +17,7 @@ export const site = {
   },
   proofs: [
     {
-      value: "$820M · 5-year",
+      value: "$820M · 5\u2011year",
       label: "Federal client platform migration MVP that helped win the contract",
     },
     {
