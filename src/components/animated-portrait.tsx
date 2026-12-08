@@ -93,7 +93,7 @@ const FS = `#version 300 es
       float g = 1. - smoothstep(12., 36., r);
       bgOff.y -= uPress[i] * 28. * g;
       // Soft key contact. Dark keys take the lift; bright skin barely changes.
-      tapLift += uPress[i] * exp(-dot(d, d) / 200.) * 0.045;
+      tapLift += uPress[i] * exp(-dot(d, d) / 200.) * 0.016;
     }
     vec2 off = shoeOff + bgOff;
     bool shoesMoving = inCrop(p) && (uShoeF.z != 0. || uShoeB.z != 0.);
@@ -283,11 +283,11 @@ export function AnimatedPortrait() {
       // well before the loop restarts, so the seam stays at rest.
       const strokes: Array<[number, number]> = [
         [1.15, 0],
-        [2.2, 1],
-        [3.25, 4],
+        [1.5, 1],
+        [1.85, 4],
       ];
-      const DOWN = 0.18;
-      const UP = 0.36;
+      const DOWN = 0.06;
+      const UP = 0.12;
       const ease = (u: number) => u * u * (3 - 2 * u);
       const press = new Float32Array(5);
       const fingerPress = (time: number) => {
