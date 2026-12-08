@@ -127,7 +127,7 @@ export const cases: CaseStudy[] = [
     summary:
       "For a federal client, I helped migrate IT support, requests, and fulfillment from a legacy work-tracking tool to an enterprise IT service management platform. I joined as lead designer and lead BA, kept the work close to out-of-the-box platform capabilities, adapted the portal to the platform vendor's own design system without missing a leadership demo, and helped the team deliver an MVP, plus reporting dashboards and SLAs beyond the original scope, that contributed to an $820M, five-year contract. I carried the work forward onto the main contract.",
     metrics: [
-      { value: "$820M", label: "5-year contract the MVP helped win" },
+      { value: "$820M", label: "5\u2011year contract the MVP helped win" },
       { value: "Lead designer and lead BA", label: "Out-of-the-box ITSM MVP" },
     ],
     artifacts: [
